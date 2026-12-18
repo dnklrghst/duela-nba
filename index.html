@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="es-MX"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duela · NBA</title>
+<style>
+:root{color-scheme:dark;--bg:#0b121c;--panel:#131f2d;--ink:#ecf3ff;--soft:#acbbcc;--line:#2b394b;--a:#64e1cb;--b:#ffb875;--chip:#203044}
+.light{color-scheme:light;--bg:#f2f5f7;--panel:#fff;--ink:#132432;--soft:#4d6171;--line:#d8e0e6;--a:#047461;--b:#a34910;--chip:#e9eff4}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.48 system-ui;margin:auto;padding:18px;max-width:930px;font-variant-numeric:tabular-nums}header,.line,nav,.teams,.stats,.bar{display:flex;align-items:center;gap:8px;justify-content:space-between}header{letter-spacing:2px;font-weight:800}header span,small,.dim,p{color:var(--soft)}button,select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:inherit;background:var(--panel);cursor:pointer;font:inherit}nav{margin:20px 0 10px}nav button{flex:1}button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:bold}h1{font-size:clamp(24px,5vw,38px);letter-spacing:-1px;margin:22px 0 0}p{margin:6px 0}section{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:14px 0}strong{color:var(--a)}em{color:var(--b);font-style:normal}.teams{align-items:stretch;margin:14px 0}.teams>div{width:48%;display:flex;flex-direction:column;justify-content:space-between}.teams div+div{text-align:right}.teams b{display:block;font-size:clamp(31px,6vw,52px);letter-spacing:-1.5px}.bar{gap:0;border-radius:9px;overflow:hidden;height:9px;margin:9px 0}.bar i{background:var(--a);height:100%}.bar i+i{background:var(--b);flex:1}.stats{margin-top:18px;align-items:stretch}.stats div{flex:1;text-align:center;padding:10px 2px;background:var(--chip);border-radius:10px}.stats b{display:block;font-size:1.23em}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 2px}th:first-child,td:first-child{text-align:left}th{color:var(--soft);font-weight:500}tr:last-child td{border:0;font-weight:bold}h2,summary{font-size:17px;font-weight:650;margin:0 0 10px}details{padding:12px 0;border-top:1px solid var(--line)}summary{cursor:pointer;margin:0}a{color:var(--a)}footer{font-size:13px;color:var(--soft);padding:6px}small{display:block}#warn{color:var(--b)}@media(max-width:540px){body{font-size:14px;padding:12px}section{padding:14px}nav button{padding:9px 3px;font-size:12px}td,th{font-size:12px}.stats{gap:5px}.stats small{font-size:11px}.teams{font-size:14px}}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit;border-radius:9px;padding:10px;min-width:0;max-width:100%;width:100%}label{display:block;color:var(--soft);font-size:14px;margin:9px 0}label input,label select{display:block;margin-top:5px}.fields,.adjust{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fields>*{min-width:0}.adjust{grid-template-columns:minmax(0,1fr) 116px 86px;align-items:center;padding:6px 0}.adjust label{overflow-wrap:anywhere}.adjust input,.adjust select{padding:8px 4px;font-size:13px}.primary{background:var(--a);color:var(--bg);font-weight:700}button:disabled{opacity:.45}.compact{gap:3px;margin:10px 0}.compact b{font-size:1em}#result p,details p{font-size:14px}#records{margin-bottom:10px}#props small{margin:9px 0}aside{padding:10px;border:1px solid var(--b);border-radius:12px}#lab,#props{scroll-margin-top:12px}summary{padding:6px 0}#main>section:first-of-type{margin-top:10px}footer a{color:var(--a)}
+body{max-width:880px;background:radial-gradient(ellipse 75% 370px at 8% 0%,#226a6e2b,transparent),var(--bg)}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}header b{display:flex;gap:9px;align-items:center;font-size:19px}header svg{width:34px;height:34px;color:var(--a)}header b span{font-size:11px}#theme{font-size:13px}h1{line-height:1.12;margin:20px 0 10px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:7px}nav button{min-width:0;min-height:46px;font-size:13px}nav button[aria-pressed=true]{background:var(--a);color:var(--bg)}.links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.links a{border-radius:18px;padding:6px 10px;background:var(--chip);font-size:13px;text-decoration:none}#fresh{color:var(--a);font-size:13px;margin:4px 0}#fresh.old{color:var(--b)}.teams b{font-weight:750}.quarters{display:flex;justify-content:space-between;margin:24px 0 32px;gap:7px}.pair{flex:1;display:flex;align-items:end;justify-content:center;position:relative;height:110px;gap:4px;background:linear-gradient(to top,var(--line) 1px,transparent 1px) 0 100%/100% 33%}.pair small{position:absolute;bottom:-22px}.column{border-radius:4px 4px 0 0;position:relative;width:min(40%,42px)}.column span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:12px}.delta{padding:7px 0 0;margin-top:16px}.delta summary{font-size:14px;color:var(--soft)}#guide{padding:10px 0}#guide p{font-size:14px}button:hover,a:hover{filter:brightness(1.14)}.teams>div:first-child b{color:var(--a)}.teams>div:last-child b{color:var(--b)}.line{flex-wrap:wrap}.rowbadge{font-size:12px;color:var(--soft);letter-spacing:.1em}.rowbadge b{color:var(--b)}@media(max-width:540px){nav{grid-template-columns:repeat(3,1fr)}.column span{font-size:10px}#theme{padding:8px}.pair{height:92px}.links a{font-size:11px;padding:6px 7px}.links{gap:5px}#stamp{font-size:13px}h1{font-size:25px}#tabs button{line-height:1.35}.adjust{grid-template-columns:1fr 102px 77px}.stats{flex-wrap:wrap}}@media(max-width:350px){.adjust{grid-template-columns:1fr 90px 68px}.column span{font-size:9px}}
+</style>
+<header><b><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M4 14L36 26M14 36L26 4M7 30Q23 24 11 6M29 34Q17 16 33 10"/></svg>DUELA <span>NBA</span></b><button id="theme">Cambiar tema</button></header>
+<h1 id="day"></h1><p id="stamp"></p><div id="fresh" role="status"></div><div class="links"><a href="#lab">Simular bajas</a><a href="#props">Evaluar jugador</a><a href="#records">Historial</a><a href="#guide">Guía</a></div><div class="rowbadge">EXPERIMENTAL · CONFIANZA BAJA · <b>SIN PICKS</b></div>
+<div id="warn"></div><nav id="tabs"></nav><main id="main"></main>
+<section id="guide"><h2>Guía rápida</h2><p>1. Revisa el corte y selecciona un juego. El local está a la izquierda. El rango P10–90 abarca la zona central de las simulaciones.</p><p>2. En Simular bajas modifica la participación o el tope de minutos y pulsa Simular 10,000. Restaurar deshace los cambios.</p><p>3. Elige un jugador e introduce tu línea. El momio es opcional. Las cifras suponen devolución por empate o por ausencia. Las evaluaciones que guardes se quedan en tu navegador. Exporta el historial antes de cambiar de dispositivo.</p><p>4. Esta copia no recibe noticias en vivo. Para obtener una nueva jornada ejecuta Actualizar.cmd en la PC configurada y vuelve a abrir la página actualizada.</p><details><summary>Resultados de la prueba histórica</summary><p>61 de 100 ganadores, el mismo número que elegir siempre al local. Brier de victoria local de 0.2308. Error del total de 16.96 puntos frente a 15.33 del promedio simple.</p><small>Prueba retrospectiva de enero y febrero de 2022 y 2023 sin reportes médicos, distancias ni altitud. Practica sin dinero. No se ha demostrado rentabilidad.</small></details></section>
+<footer>Informe estático. Los cambios de disponibilidad posteriores al cálculo pueden invalidar las estimaciones. <a id="source">Reporte NBA</a> · Estadísticas de ESPN · Geografía de Open-Meteo / GeoNames.</footer>
+<script>
+const data={"fuente":"https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-17_04_00PM.pdf","fecha":"2026-12-17","hora":"2026-12-17T15:19:23.217222-06:00","reporte":"2026-12-17T15:00:00-06:00","partidos":[{"juego":{"id":"401910130","hora":"2026-12-17T18:00:00-06:00","estado":"STATUS_SCHEDULED","sede":"Gainbridge Fieldhouse","ciudad":"Indianapolis","local":"Indiana Pacers","idLocal":"11","ptsLocal":null,"qLocal":[],"visita":"Portland Trail Blazers","idVisita":"22","ptsVisita":null,"qVisita":[]},"semilla":3100312971,"simulaciones":10000,"ritmo":101.34934665732797,"posesiones":105.7044,"prorroga":0.0228,"paliza":0.2027,"tramos":{"Q1":{"local":29.8509,"visita":28.7702,"total":58.6211,"spread_local":-1.0807000000000002,"p_local":0.5278,"p_visita":0.4264,"empate":0.0458,"rango_local":[22,38],"rango_visita":[21,37],"rango_total":[47,70]},"Q2":{"local":30.0192,"visita":28.7239,"total":58.7431,"spread_local":-1.295300000000001,"p_local":0.5405,"p_visita":0.4137,"empate":0.0458,"rango_local":[22,38],"rango_visita":[21,37],"rango_total":[47,71]},"Q3":{"local":29.9579,"visita":28.789,"total":58.7469,"spread_local":-1.1688999999999972,"p_local":0.5297,"p_visita":0.4283,"empate":0.042,"rango_local":[22,38],"rango_visita":[21,37],"rango_total":[47,71]},"Q4":{"local":29.8598,"visita":28.5746,"total":58.4344,"spread_local":-1.2851999999999997,"p_local":0.5359,"p_visita":0.4153,"empate":0.0488,"rango_local":[22,38],"rango_visita":[20,37],"rango_total":[47,70]},"1ª mitad":{"local":59.8701,"visita":57.4941,"total":117.36420000000001,"spread_local":-2.3759999999999977,"p_local":0.5614,"p_visita":0.4066,"empate":0.032,"rango_local":[49,71],"rango_visita":[46,69],"rango_total":[101,134]},"2ª mitad":{"local":59.8177,"visita":57.3636,"total":117.1813,"spread_local":-2.454100000000004,"p_local":0.5608,"p_visita":0.4076,"empate":0.0316,"rango_local":[48,71],"rango_visita":[46,69],"rango_total":[100,134]},"Regulación":{"local":119.6878,"visita":114.8577,"total":234.5455,"spread_local":-4.830100000000002,"p_local":0.6023,"p_visita":0.3749,"empate":0.0228,"rango_local":[104,136],"rango_visita":[98,131],"rango_total":[211,259]},"Final":{"local":119.9731,"visita":115.1332,"total":235.1063,"spread_local":-4.8399,"p_local":0.6146,"p_visita":0.3854,"empate":0,"rango_local":[104,136],"rango_visita":[98,132],"rango_total":[211,260]}},"equipos":[{"equipo":"Indiana Pacers","jugadores":[{"id":"0-0","nombre":"Andrew Nembhard","disponibilidad":1,"puntos":12.8531,"rebotes":3.7788,"asistencias":7.2011,"triples":1.7449,"minutos":33.70266409789147,"tiros":11.6625},{"id":"0-1","nombre":"Kelly Oubre Jr.","disponibilidad":1,"puntos":16.8624,"rebotes":5.5778,"asistencias":1.6561,"triples":2.492,"minutos":32.45087571219432,"tiros":12.336},{"id":"0-2","nombre":"Pascal Siakam","disponibilidad":1,"puntos":22.0493,"rebotes":5.825,"asistencias":3.2178,"triples":2.2914,"minutos":32.1159500112882,"tiros":18.0663},{"id":"0-3","nombre":"Aaron Nesmith","disponibilidad":1,"puntos":15.5783,"rebotes":5.1227,"asistencias":3.0566,"triples":2.2902,"minutos":31.23765676422175,"tiros":11.3576},{"id":"0-4","nombre":"Ivica Zubac","disponibilidad":1,"puntos":15.7476,"rebotes":14.249,"asistencias":2.7491,"triples":0.3347,"minutos":31.60412543545205,"tiros":11.5849},{"id":"0-5","nombre":"Obi Toppin","disponibilidad":1,"puntos":11.5292,"rebotes":5.1747,"asistencias":2.0577,"triples":1.6405,"minutos":22.722838111798957,"tiros":9.2875},{"id":"0-6","nombre":"T.J. McConnell","disponibilidad":0.5,"puntos":4.2633,"rebotes":1.3648,"asistencias":1.9623,"triples":0.2104,"minutos":7.894631623309168,"tiros":3.746},{"id":"0-7","nombre":"Jalen Slawson","disponibilidad":1,"puntos":5.429,"rebotes":3.6308,"asistencias":1.9177,"triples":0.5602,"minutos":13.81191423570985,"tiros":4.3338},{"id":"0-8","nombre":"Braden Smith","disponibilidad":1,"puntos":3.9819,"rebotes":1.789,"asistencias":2.2128,"triples":0.4386,"minutos":10.326787975387974,"tiros":3.3003},{"id":"0-9","nombre":"Larry Nance Jr.","disponibilidad":1,"puntos":4.2977,"rebotes":2.6118,"asistencias":1.0709,"triples":0.5553,"minutos":10.437734797694711,"tiros":3.3311},{"id":"0-10","nombre":"Jay Huff","disponibilidad":1,"puntos":4.4299,"rebotes":2.0299,"asistencias":0.6341,"triples":0.5264,"minutos":8.32774309540458,"tiros":3.4106},{"id":"0-11","nombre":"Jarace Walker","disponibilidad":1,"puntos":2.634,"rebotes":1.4614,"asistencias":0.8249,"triples":0.272,"minutos":5.3140599721430934,"tiros":2.0287},{"id":"0-12","nombre":"Kobe Brown","disponibilidad":1,"puntos":0.3174,"rebotes":0.1256,"asistencias":0.0875,"triples":0.0359,"minutos":0.653018167504094,"tiros":0.2492}],"bajas":["Johnny Furphy","Tyrese Haliburton","Quenton Jackson","Ben Sheppard"],"partidos":["401910120","401910100","401937109","401937103","401910085","401910068","401910048","401909328","401910038","401910034"],"descanso":0,"km":0,"altura":218,"ritmo":100.90386589975917,"defensa":-0.006032415106443145,"fatiga":0.014,"orb":0.25914783903680966},{"equipo":"Portland Trail Blazers","jugadores":[{"id":"1-0","nombre":"Toumani Camara","disponibilidad":1,"puntos":15.5532,"rebotes":6.438,"asistencias":2.3226,"triples":2.9056,"minutos":35.52385802209623,"tiros":14.2254},{"id":"1-1","nombre":"Deni Avdija","disponibilidad":1,"puntos":24.0759,"rebotes":9.3861,"asistencias":5.7595,"triples":2.3096,"minutos":34.89296128094014,"tiros":17.3304},{"id":"1-2","nombre":"Donovan Clingan","disponibilidad":1,"puntos":12.4668,"rebotes":12.2533,"asistencias":2.8919,"triples":0.9569,"minutos":30.74869141765467,"tiros":9.823},{"id":"1-3","nombre":"Scoot Henderson","disponibilidad":1,"puntos":15.9872,"rebotes":4.8353,"asistencias":2.9628,"triples":2.4179,"minutos":29.566926669759432,"tiros":13.1762},{"id":"1-4","nombre":"Jrue Holiday","disponibilidad":0.25,"puntos":3.0881,"rebotes":1.1141,"asistencias":0.9016,"triples":0.4428,"minutos":6.473016751267593,"tiros":2.7855},{"id":"1-5","nombre":"Sidy Cissoko","disponibilidad":1,"puntos":9.7379,"rebotes":5.5078,"asistencias":2.4431,"triples":1.511,"minutos":28.85533498618956,"tiros":8.1572},{"id":"1-6","nombre":"Ja Morant","disponibilidad":1,"puntos":16.1847,"rebotes":3.7752,"asistencias":3.3294,"triples":1.6012,"minutos":27.666250542501814,"tiros":14.2096},{"id":"1-7","nombre":"Jayson Kent","disponibilidad":1,"puntos":5.8486,"rebotes":2.8907,"asistencias":0.7448,"triples":1.2963,"minutos":14.047874178911659,"tiros":5.2325},{"id":"1-8","nombre":"Robert Williams III","disponibilidad":1,"puntos":3.9769,"rebotes":5.0418,"asistencias":0.7842,"triples":0.2642,"minutos":12.965269268582938,"tiros":3.4676},{"id":"1-9","nombre":"Micah Potter","disponibilidad":1,"puntos":3.909,"rebotes":2.9558,"asistencias":1.1328,"triples":0.6399,"minutos":10.409270365197937,"tiros":3.4804},{"id":"1-10","nombre":"Branden Carlson","disponibilidad":1,"puntos":2.0016,"rebotes":1.1159,"asistencias":0.5299,"triples":0.2957,"minutos":4.485627838279442,"tiros":1.7845},{"id":"1-11","nombre":"Chris Youngblood","disponibilidad":1,"puntos":1.6504,"rebotes":0.6752,"asistencias":0.3538,"triples":0.2751,"minutos":3.6717718639011663,"tiros":1.4641},{"id":"1-12","nombre":"John Tonje","disponibilidad":1,"puntos":0.6529,"rebotes":0.2863,"asistencias":0.1402,"triples":0.089,"minutos":1.293146814717413,"tiros":0.5512}],"bajas":["Vit Krejci","Damian Lillard","Shaedon Sharpe","Hansen Yang"],"partidos":["401910116","401910097","401938765","401909453","401910089","401910074","401910058","401909336","401909325","401910037"],"descanso":1,"km":3027,"altura":218,"ritmo":101.79482741489679,"defensa":0.00522225825640955,"fatiga":0.009000000000000001,"orb":0.3233424595156186}],"config":{"juego":{"id":"401910130","hora":"2026-12-17T18:00:00-06:00","estado":"STATUS_SCHEDULED","sede":"Gainbridge Fieldhouse","ciudad":"Indianapolis","local":"Indiana Pacers","idLocal":"11","ptsLocal":null,"qLocal":[],"visita":"Portland Trail Blazers","idVisita":"22","ptsVisita":null,"qVisita":[]},"teams":[{"equipo":"Indiana Pacers","jugadores":[{"nombre":"Andrew Nembhard","prob":1.0,"m":[7.703512800511367,8.291180726128092,8.172490477593659,8.137658768367116],"r":[0.0574585125664524,0.1772992016735047,0.1425036869253009,0.07438347503223153,0.7473451980785173,0.4799177400405223,0.33125676422367645],"extra":[0.020186488927793757,0.07349444720771575,0.20271802197495162,0.08982371271767163,0.037424111692880485,0.008495274366288216],"n":10,"medias":[9.7,2.4,6.9,1.3,31.8,10.0]},{"nombre":"Kelly Oubre Jr.","prob":1.0,"m":[6.764596648651834,8.636666005860103,8.793032839856947,5.598414819050877],"r":[0.12417535117167335,0.16504856083826663,0.1846428938514251,0.027976599854659927,0.7972703835599426,0.5452748824663222,0.3818232228367259],"extra":[0.030185174324810063,0.11502208797008678,0.04810874921124932,0.08096053482708868,0.04240062114724887,0.02916245592999092],"n":10,"medias":[16.4,4.1,1.0,2.6,29.0,10.3]},{"nombre":"Pascal Siakam","prob":1.0,"m":[6.417030024409752,8.887632772477994,7.187823592679913,7.238848059539359],"r":[0.1010944241817208,0.348951130446186,0.17373326680388776,0.03920170263281626,0.8205112100307961,0.5246080102994357,0.37618254137848595],"extra":[0.04430182402933932,0.11010899627064537,0.10416401217981057,0.04681181262387622,0.025510838708524067,0.02170727101392991],"n":10,"medias":[20.7,4.5,3.0,2.2,29.5,16.3]},{"nombre":"Aaron Nesmith","prob":1.0,"m":[7.064807670213113,7.591818078281852,8.353133094609035,5.955049207317536],"r":[0.12566632640594377,0.15641159537997956,0.1802265386219488,0.05132955629434169,0.83233705194621,0.5240788771464013,0.3707200539581486],"extra":[0.0317531264479633,0.10718831503993079,0.0913123260568715,0.1083079366025842,0.026476445059481723,0.009385427330480195],"n":9,"medias":[14.222222222222221,4.0,2.5555555555555554,2.111111111111111,30.77777777777778,9.88888888888889]},{"nombre":"Ivica Zubac","prob":1.0,"m":[8.326147667551545,7.299263256639958,7.911509639275829,5.211192081254358],"r":[0.10620053582428786,0.3114713065106597,0.026928870843092815,0.06398981813200808,0.8048397902480269,0.5645314227309216,0.34657894736842104],"extra":[0.136957724376328,0.2521900745184503,0.08329320551296202,0.07926611742254856,0.013303282894396468,0.006706424417080434],"n":10,"medias":[12.5,12.5,2.1,0.0,28.0,8.9]},{"nombre":"Obi Toppin","prob":1.0,"m":[6.506557281295335,4.784064738268877,4.788414638694527,4.019860201089666],"r":[0.059698061555579426,0.18770116304930728,0.19029419585866864,0.059178314733516105,0.8190332266268686,0.599046419965019,0.34836949714178156],"extra":[0.03402699857292757,0.1592524078422202,0.0829377444380647,0.06686747574296889,0.041047106642393555,0.01778286657223843],"n":10,"medias":[10.5,4.0,1.5,1.4,20.3,7.7]},{"nombre":"T.J. McConnell","prob":0.5,"m":[4.775669581735925,3.7767085380281356,4.856965648642148,1.652824236541203],"r":[0.0642647315810912,0.3734802842886899,0.06818505558733691,0.06308369935490639,0.8169509709727262,0.5071870257681964,0.34655084749157306],"extra":[0.03732835937602422,0.10962869827612483,0.2243216178669046,0.07972116766135716,0.0656719416252199,0.017143484293624448],"n":6,"medias":[7.833333333333333,2.0,4.5,0.16666666666666666,16.0,7.833333333333333]},{"nombre":"Jalen Slawson","prob":1.0,"m":[2.3912344097317213,3.4966573560029137,3.7630031420366445,2.534883243155926],"r":[0.07000774765055966,0.1891012240594772,0.10131492816382605,0.046085354796766016,0.7827155680146657,0.5344633184174621,0.369914784233872],"extra":[0.06332726296710027,0.1620536630944079,0.11909761437163419,0.09144206388862006,0.05156176207106967,0.04528776300745131],"n":9,"medias":[5.444444444444445,3.6666666666666665,1.6666666666666667,0.6666666666666666,14.222222222222221,3.5555555555555554]},{"nombre":"Braden Smith","prob":1.0,"m":[2.8094482668197456,2.0925707676621528,2.5378926257541816,1.6797681155833573],"r":[0.0793246325524198,0.18199320848094255,0.11353980390564512,0.05575261062190645,0.8047437756753705,0.5016889753201007,0.3499371396368338],"extra":[0.03669295819872742,0.1110042545848154,0.18118257828239215,0.06636864685435338,0.03007558892548068,0.017202612063129605],"n":6,"medias":[4.0,1.8333333333333333,3.8333333333333335,0.5,17.0,4.333333333333333]},{"nombre":"Larry Nance Jr.","prob":1.0,"m":[1.898083062589945,2.5281936706814605,2.389586164987112,2.2205831820652593],"r":[0.08609971724044728,0.15240672518484683,0.14325867979890555,0.04397053967102231,0.8245680729690805,0.5687748322458244,0.3431544678407877],"extra":[0.062064442814695975,0.1502091089601067,0.08616221653388076,0.06844981549360417,0.03137389726961775,0.00755647014067489],"n":9,"medias":[4.111111111111111,2.6666666666666665,0.6666666666666666,0.4444444444444444,10.555555555555555,2.6666666666666665]},{"nombre":"Jay Huff","prob":1.0,"m":[2.269901270138138,1.2739572272055262,2.342631883909956,1.428108558596839],"r":[0.10231007346116759,0.2135926979908384,0.163739752945042,0.05444527647651347,0.8075268837686697,0.5641978724859875,0.36158804866876165],"extra":[0.04366202433848047,0.16263154534023438,0.06454813209000199,0.05932645915053983,0.014842001638910342,0.008518782005765108],"n":7,"medias":[7.142857142857143,2.142857142857143,0.2857142857142857,0.8571428571428571,10.571428571428571,4.428571428571429]},{"nombre":"Jarace Walker","prob":1.0,"m":[1.3118081225031732,0.9578204330618036,0.8676524107253535,1.3519612839287194],"r":[0.12633578580523988,0.21437849020508706,0.1413914931438272,0.060849705310327275,0.7811423632261163,0.5250338039370411,0.3396607225155482],"extra":[0.05753247245028865,0.1759160286865099,0.1299855732667169,0.10538814296319021,0.037728487792511256,0.016492098456211433],"n":6,"medias":[3.3333333333333335,3.0,1.5,0.16666666666666666,9.666666666666666,3.3333333333333335]},{"nombre":"Kobe Brown","prob":1.0,"m":[0.1272568615459923,0.18709972234436667,0.1272568615459923,0.1272568615459923],"r":[0.08738273481537356,0.21665450997503252,0.1416010201699017,0.052280587183782125,0.7953091684434968,0.5506444695170394,0.34657894736842104],"extra":[0.045164167758187254,0.12219562986451997,0.11275487257961404,0.07635343456701048,0.03182962615151645,0.018269075365071573],"n":1,"medias":[4.0,0.0,1.0,0.0,7.0,2.0]}],"bajas":["Johnny Furphy","Tyrese Haliburton","Quenton Jackson","Ben Sheppard"],"partidos":["401910120","401910100","401937109","401937103","401910085","401910068","401910048","401909328","401910038","401910034"],"descanso":0,"km":0,"altura":218.0,"ritmo":100.90386589975917,"defensa":-0.006032415106443145,"fatiga":0.014,"orb":0.25914783903680966},{"equipo":"Portland Trail Blazers","jugadores":[{"nombre":"Toumani Camara","prob":1.0,"m":[9.517582177142636,7.480783315743715,9.233043060703348,8.092605658968676],"r":[0.04656817235196579,0.14781877500434387,0.22850550292203464,0.04336719514451425,0.7713380347109711,0.5179042661879169,0.3501381317197578],"extra":[0.04267623366845752,0.11071298227344055,0.06433336953673816,0.06693156616453107,0.029683448751473746,0.02209746039380804],"n":10,"medias":[13.8,5.2,1.9,2.8,33.7,12.3]},{"nombre":"Deni Avdija","prob":1.0,"m":[9.244409369157566,7.886938075374289,8.232066756412406,8.148645685053562],"r":[0.26088243986179094,0.28301008805648564,0.1826555579068662,0.11465254511611739,0.7238831835266919,0.5344070259167114,0.35412395279970976],"extra":[0.05213554507495142,0.17642209033723447,0.18183970114644316,0.07558460639761808,0.039424236525781975,0.021068873093629783],"n":10,"medias":[24.4,8.1,6.4,2.4,33.0,16.5]},{"nombre":"Donovan Clingan","prob":1.0,"m":[8.518016260184613,7.088581055576015,7.8531559812318825,6.2153668838075635],"r":[0.06828565104000085,0.20827657827108548,0.09214243594503077,0.037065092884396786,0.7293297949516636,0.6108869518314457,0.3268332950618596],"extra":[0.13882496150653179,0.20098095608771344,0.09121966669046307,0.10929987710722146,0.01381791803443306,0.04711494913581579],"n":10,"medias":[11.2,11.4,2.6,0.6,29.6,8.5]},{"nombre":"Scoot Henderson","prob":1.0,"m":[7.000805323247653,7.572956893313649,7.528941195526255,6.51837153676341],"r":[0.1032160438611328,0.19427009652898306,0.22337607990883318,0.060055411130551635,0.7944737612460983,0.5401340474401234,0.35306812685032773],"extra":[0.026131355531639793,0.1126881369523286,0.10010855735182607,0.12192362314898339,0.03259608312461206,0.013073368476569074],"n":10,"medias":[15.6,3.8,2.9,2.3,28.4,12.3]},{"nombre":"Jrue Holiday","prob":0.25,"m":[5.268054412695713,8.133809319811018,6.54530059568967,7.684441809792523],"r":[0.06584464092530772,0.21147532118295317,0.19675382089315058,0.08193539858342276,0.8316839327197236,0.5034780695860843,0.34462880891357384],"extra":[0.04933209567796519,0.09232612723406086,0.14164703898490505,0.06323843253731283,0.035581160823897166,0.01328809005117928],"n":6,"medias":[13.833333333333334,3.8333333333333335,4.833333333333333,2.3333333333333335,30.833333333333332,13.0]},{"nombre":"Sidy Cissoko","prob":1.0,"m":[6.48919294116418,6.584467978131021,6.702795011672741,7.3193635290477665],"r":[0.08299055865042966,0.10447234215441728,0.15942495167080628,0.03750904196765807,0.8250532484037092,0.5307794067103103,0.31729555306564056],"extra":[0.04891161920352763,0.11403513972213357,0.07901527186422576,0.09815291675754985,0.04060346841684338,0.01886812746948565],"n":10,"medias":[7.7,4.2,1.8,1.2,27.4,7.0]},{"nombre":"Ja Morant","prob":1.0,"m":[6.41664074293831,6.398428744794449,5.557279011276836,7.150853599304183],"r":[0.0915574267757635,0.3173374294694313,0.1682459102286492,0.104738362366041,0.8382491693388127,0.5188265332473073,0.33969972018942823],"extra":[0.03935987200468293,0.07717838782365397,0.12144066975082836,0.06787378006760486,0.03416151532105096,0.00932276894319318],"n":7,"medias":[18.428571428571427,3.142857142857143,4.142857142857143,1.7142857142857142,31.571428571428573,16.428571428571427]},{"nombre":"Jayson Kent","prob":1.0,"m":[2.816958852318453,3.2332440114981433,2.9700712466814783,3.136559180654892],"r":[0.054374820666054265,0.08652325005187796,0.26390635270788365,0.03934373160362337,0.7817843792074111,0.5541390052621729,0.3466222496017192],"extra":[0.050422756981700845,0.1245228207376767,0.04776766183643104,0.06206672189359916,0.019453492916992332,0.006470156570310673],"n":8,"medias":[5.25,2.375,0.25,1.5,13.5,4.625]},{"nombre":"Robert Williams III","prob":1.0,"m":[3.19251964850424,2.8298410363265165,3.2282083713233782,2.1952722727384075],"r":[0.06128351893722869,0.19244434881093353,0.0572975055174802,0.04892493013472617,0.7826858053116164,0.499347986290667,0.3431312967758521],"extra":[0.1283309653211747,0.20394542938566645,0.054024076858334276,0.11476496682194269,0.015355077256058584,0.049462439534216335],"n":7,"medias":[3.5714285714285716,6.571428571428571,0.42857142857142855,0.0,16.714285714285715,3.2857142857142856]},{"nombre":"Micah Potter","prob":1.0,"m":[2.1368233434512836,2.454724257702664,1.8578673459716502,2.528260066051431],"r":[0.058620657010366665,0.13340815590580812,0.17944733431824775,0.051091242387268004,0.8108375272039013,0.5243872608563098,0.3362275152791799],"extra":[0.0814807675750349,0.15896758837864322,0.09774281314958388,0.10859196933949018,0.02584932248200857,0.01945718722503128],"n":9,"medias":[2.7777777777777777,2.888888888888889,0.8888888888888888,0.5555555555555556,10.333333333333334,2.888888888888889]},{"nombre":"Branden Carlson","prob":1.0,"m":[1.2579660621055864,0.7893907832265348,0.858460070598283,0.9982837511661496],"r":[0.06881368018998757,0.17567383964007477,0.19401386886370345,0.06908115063221384,0.7715214574632372,0.53349735977013,0.3319134214101642],"extra":[0.059428393594667756,0.1546903438640873,0.1017633398094202,0.08990921538003727,0.020600023070044344,0.02420348204462504],"n":7,"medias":[1.0,1.5714285714285714,0.42857142857142855,0.14285714285714285,5.571428571428571,2.142857142857143]},{"nombre":"Chris Youngblood","prob":1.0,"m":[0.5982170972102924,1.1497509925122886,0.6542748901479799,0.7772580393124606],"r":[0.060596596531455826,0.15688242115874929,0.221336360465534,0.07875190658387311,0.7953091684434968,0.5430655904219664,0.33863140593683144],"extra":[0.04119591494742434,0.1190493949623567,0.08440613007320635,0.14919109941742803,0.021494377238390816,0.012337009420851534],"n":4,"medias":[2.0,1.0,0.25,0.5,7.75,3.0]},{"nombre":"John Tonje","prob":1.0,"m":[0.20719045986033507,0.20719045986033507,0.20719045986033507,0.4540665435722624],"r":[0.07997240862378772,0.21147826149975155,0.19206472167399177,0.0478470316840828,0.7953091684434968,0.5447113017717131,0.34718510608856157],"extra":[0.0403572674437287,0.146923228003255,0.09988061021131726,0.0682270067626673,0.028441944111718725,0.01632466614696282],"n":5,"medias":[1.4,0.4,0.2,0.2,2.4,1.4]}],"bajas":["Vit Krejci","Damian Lillard","Shaedon Sharpe","Hansen Yang"],"partidos":["401910116","401910097","401938765","401909453","401910089","401910074","401910058","401909336","401909325","401910037"],"descanso":1,"km":3027,"altura":218.0,"ritmo":101.79482741489679,"defensa":0.00522225825640955,"fatiga":0.009000000000000001,"orb":0.3233424595156186}],"simulaciones":10000,"semilla":3100312971,"variacion":3.2658451297523654,"avg":[0.04888091646622365,0.13225162053080028,0.11027763055974561,0.08263687879652656,0.034449019527905744,0.01977251416690448]},"cambio":{"total":0.0,"local":0.0,"personas":[]}},{"juego":{"id":"401910131","hora":"2026-12-17T18:00:00-06:00","estado":"STATUS_SCHEDULED","sede":"Xfinity Mobile Arena","ciudad":"Philadelphia","local":"Philadelphia 76ers","idLocal":"20","ptsLocal":null,"qLocal":[],"visita":"Dallas Mavericks","idVisita":"6","ptsVisita":null,"qVisita":[]},"semilla":3905832786,"simulaciones":10000,"ritmo":99.247453338258,"posesiones":103.4602,"prorroga":0.0238,"paliza":0.1787,"tramos":{"Q1":{"local":28.2893,"visita":29.565,"total":57.8543,"spread_local":1.2757000000000005,"p_local":0.4137,"p_visita":0.5393,"empate":0.047,"rango_local":[21,36],"rango_visita":[22,37],"rango_total":[47,69]},"Q2":{"local":28.2868,"visita":29.4111,"total":57.697900000000004,"spread_local":1.1243000000000016,"p_local":0.4176,"p_visita":0.5317,"empate":0.0507,"rango_local":[21,36],"rango_visita":[22,37],"rango_total":[47,69]},"Q3":{"local":28.411,"visita":29.3828,"total":57.793800000000005,"spread_local":0.9717999999999982,"p_local":0.4244,"p_visita":0.5272,"empate":0.0484,"rango_local":[21,36],"rango_visita":[22,37],"rango_total":[47,69]},"Q4":{"local":28.2296,"visita":29.5581,"total":57.7877,"spread_local":1.3284999999999982,"p_local":0.4099,"p_visita":0.5419,"empate":0.0482,"rango_local":[21,36],"rango_visita":[22,37],"rango_total":[47,69]},"1ª mitad":{"local":56.5761,"visita":58.9761,"total":115.5522,"spread_local":2.4000000000000057,"p_local":0.4019,"p_visita":0.5648,"empate":0.0333,"rango_local":[46,68],"rango_visita":[48,70],"rango_total":[100,132]},"2ª mitad":{"local":56.6406,"visita":58.9409,"total":115.5815,"spread_local":2.3003,"p_local":0.4008,"p_visita":0.5663,"empate":0.0329,"rango_local":[46,68],"rango_visita":[48,70],"rango_total":[99,132]},"Regulación":{"local":113.2167,"visita":117.917,"total":231.1337,"spread_local":4.700299999999999,"p_local":0.3749,"p_visita":0.6013,"empate":0.0238,"rango_local":[97,129],"rango_visita":[102,134],"rango_total":[208,255]},"Final":{"local":113.5042,"visita":118.221,"total":231.7252,"spread_local":4.716800000000006,"p_local":0.3861,"p_visita":0.6139,"empate":0,"rango_local":[97,130],"rango_visita":[102,134],"rango_total":[208,256]}},"equipos":[{"equipo":"Philadelphia 76ers","jugadores":[{"id":"0-0","nombre":"Tyrese Maxey","disponibilidad":1,"puntos":21.6429,"rebotes":4.6352,"asistencias":3.7915,"triples":1.6287,"minutos":32.23348666549718,"tiros":16.1923},{"id":"0-1","nombre":"VJ Edgecombe","disponibilidad":1,"puntos":13.2963,"rebotes":5.7634,"asistencias":4.7998,"triples":1.5312,"minutos":32.4386342867732,"tiros":12.0139},{"id":"0-2","nombre":"LeBron James","disponibilidad":1,"puntos":15.2144,"rebotes":6.1207,"asistencias":4.5622,"triples":1.9359,"minutos":28.887780648710056,"tiros":12.0126},{"id":"0-3","nombre":"Kentavious Caldwell-Pope","disponibilidad":1,"puntos":8.2473,"rebotes":2.9682,"asistencias":1.5778,"triples":1.3278,"minutos":25.05989291000636,"tiros":7.3482},{"id":"0-4","nombre":"Joel Embiid","disponibilidad":1,"puntos":12.8101,"rebotes":7.6579,"asistencias":3.5294,"triples":0.6519,"minutos":22.2845819568087,"tiros":9.2428},{"id":"0-5","nombre":"Dean Wade","disponibilidad":0.5,"puntos":4.267,"rebotes":2.103,"asistencias":0.9362,"triples":0.5813,"minutos":10.812518843454194,"tiros":3.4944},{"id":"0-6","nombre":"Anfernee Simons","disponibilidad":1,"puntos":8.4252,"rebotes":2.2137,"asistencias":1.3617,"triples":1.7263,"minutos":21.479915802501036,"tiros":7.8067},{"id":"0-7","nombre":"Jaylen Brown","disponibilidad":0.5,"puntos":4.8834,"rebotes":1.6497,"asistencias":1.0442,"triples":0.4336,"minutos":9.165325369356102,"tiros":3.9196},{"id":"0-8","nombre":"Dominick Barlow","disponibilidad":1,"puntos":7.7447,"rebotes":4.6232,"asistencias":0.9677,"triples":0.3479,"minutos":16.53821122630076,"tiros":6.2723},{"id":"0-9","nombre":"Jabari Walker","disponibilidad":0.5,"puntos":2.5792,"rebotes":1.7709,"asistencias":0.4073,"triples":0.2798,"minutos":6.40185827185908,"tiros":2.0494},{"id":"0-10","nombre":"Adem Bona","disponibilidad":1,"puntos":4.1722,"rebotes":4.9676,"asistencias":0.9955,"triples":0.2676,"minutos":13.152059861670038,"tiros":3.4379},{"id":"0-11","nombre":"Labaron Philon Jr.","disponibilidad":0.75,"puntos":3.3024,"rebotes":0.9921,"asistencias":0.7853,"triples":0.2929,"minutos":6.390839848904855,"tiros":2.6617},{"id":"0-12","nombre":"Justin Edwards","disponibilidad":1,"puntos":3.1101,"rebotes":1.2344,"asistencias":0.5265,"triples":0.4849,"minutos":7.295644227055332,"tiros":2.5864},{"id":"0-13","nombre":"Tacko Fall","disponibilidad":1,"puntos":1.8378,"rebotes":1.1978,"asistencias":0.3398,"triples":0.1585,"minutos":4.239614409876826,"tiros":1.4332},{"id":"0-14","nombre":"Caleb Love","disponibilidad":1,"puntos":1.0588,"rebotes":0.4074,"asistencias":0.2254,"triples":0.1445,"minutos":2.292523275993812,"tiros":0.857},{"id":"0-15","nombre":"Rayan Rupert","disponibilidad":1,"puntos":0.9124,"rebotes":0.5638,"asistencias":0.2159,"triples":0.12,"minutos":1.9571123952324054,"tiros":0.7391}],"bajas":["Ariel Hukporti"],"partidos":["401910106","401910092","401938680","401909450","401910077","401910069","401910050","401909328","401909317","401910037"],"descanso":2,"km":1391,"altura":12,"ritmo":98.7996247777278,"defensa":0.004870920039205373,"fatiga":0.0041730000000000005,"orb":0.22729068286603754},{"equipo":"Dallas Mavericks","jugadores":[{"id":"1-0","nombre":"Cooper Flagg","disponibilidad":1,"puntos":31.1373,"rebotes":9.3216,"asistencias":7.7984,"triples":1.9843,"minutos":39.329949368061946,"tiros":21.7129},{"id":"1-1","nombre":"Daniel Gafford","disponibilidad":1,"puntos":15.724,"rebotes":11.2762,"asistencias":3.1997,"triples":0.75,"minutos":34.641611892498666,"tiros":11.3848},{"id":"1-2","nombre":"Zaccharie Risacher","disponibilidad":1,"puntos":13.7141,"rebotes":6.3723,"asistencias":1.8277,"triples":1.4268,"minutos":31.453693570088227,"tiros":11.0526},{"id":"1-3","nombre":"Morez Johnson Jr.","disponibilidad":1,"puntos":10.8123,"rebotes":8.137,"asistencias":2.4371,"triples":0.6866,"minutos":25.832760617341616,"tiros":9.5969},{"id":"1-4","nombre":"Naji Marshall","disponibilidad":1,"puntos":12.6779,"rebotes":3.5676,"asistencias":2.6292,"triples":1.3773,"minutos":26.873892466536134,"tiros":9.7973},{"id":"1-5","nombre":"Caleb Martin","disponibilidad":1,"puntos":8.4961,"rebotes":4.6136,"asistencias":3.4695,"triples":1.3669,"minutos":24.031879913877475,"tiros":7.4119},{"id":"1-6","nombre":"Santi Aldama","disponibilidad":1,"puntos":8.0013,"rebotes":4.8086,"asistencias":1.9068,"triples":0.8817,"minutos":20.554205016369764,"tiros":6.203},{"id":"1-7","nombre":"Walter Clayton Jr.","disponibilidad":1,"puntos":8.9634,"rebotes":2.7323,"asistencias":2.46,"triples":1.2335,"minutos":18.388101439113374,"tiros":6.9751},{"id":"1-8","nombre":"Max Christie","disponibilidad":1,"puntos":8.0843,"rebotes":3.3163,"asistencias":1.0998,"triples":1.5994,"minutos":18.212517310053173,"tiros":6.9274},{"id":"1-9","nombre":"Moussa Cisse","disponibilidad":1,"puntos":0.4728,"rebotes":0.2332,"asistencias":0.1251,"triples":0.0509,"minutos":1.0355754997372597,"tiros":0.3881},{"id":"1-10","nombre":"Marcus Sasser","disponibilidad":1,"puntos":0.1375,"rebotes":0.0634,"asistencias":0.0353,"triples":0.0174,"minutos":0.2758129063221199,"tiros":0.1182}],"bajas":["Tarik Biberovic","Jett Howard","Kyrie Irving","Dereck Lively II","P.J. Washington"],"partidos":["401910122","401910109","401938765","401909451","401910079","401910065","401909332","401909316","401910033","401910025"],"descanso":0,"km":129,"altura":12,"ritmo":99.69528189878818,"defensa":-0.004932096279082887,"fatiga":0.014387,"orb":0.2852516989305708}],"config":{"juego":{"id":"401910131","hora":"2026-12-17T18:00:00-06:00","estado":"STATUS_SCHEDULED","sede":"Xfinity Mobile Arena","ciudad":"Philadelphia","local":"Philadelphia 76ers","idLocal":"20","ptsLocal":null,"qLocal":[],"visita":"Dallas Mavericks","idVisita":"6","ptsVisita":null,"qVisita":[]},"teams":[{"equipo":"Philadelphia 76ers","jugadores":[{"nombre":"Tyrese Maxey","prob":1.0,"m":[10.257201190842284,8.4876905598341,11.322205775662978,4.373058868703243],"r":[0.20907105382976696,0.31063613783399224,0.16464531260232398,0.04889810829892386,0.8668702900996322,0.5378620087694771,0.29513555314876627],"extra":[0.028685312141606564,0.08577858851472077,0.1265152203079502,0.057511773160805635,0.04042841028378191,0.016265081037853426],"n":10,"medias":[21.6,3.4,4.7,1.1,33.6,16.8]},{"nombre":"VJ Edgecombe","prob":1.0,"m":[9.25117312305263,10.821387387790523,8.095107915023414,6.2092460524882025],"r":[0.057313830128065575,0.2167064023296528,0.13337364061267779,0.04477626552783327,0.7911715819735311,0.49878448613654086,0.3365114410935476],"extra":[0.042668900100747656,0.09921587184034443,0.1494041738314407,0.07114458601381678,0.04077070861938464,0.01614601974266798],"n":10,"medias":[12.6,4.8,5.5,1.5,33.8,11.8]},{"nombre":"LeBron James","prob":1.0,"m":[7.629290149285517,9.20356740447593,6.278108185124582,5.66382314746949],"r":[0.07489156219194303,0.23410461587422698,0.15889869072991075,0.07484176612090208,0.7528114351430455,0.5547385569943631,0.40061327035957545],"extra":[0.02192123211025185,0.14554984785996275,0.16247772628573862,0.04561355575996586,0.02834809741372146,0.014651023646727202],"n":8,"medias":[19.875,5.875,5.875,3.0,32.5,13.25]},{"nombre":"Kentavious Caldwell-Pope","prob":1.0,"m":[6.384373315374717,7.2582252228454704,7.611282729863171,4.10177980924048],"r":[0.03851489678510915,0.133448275984153,0.14285679803433557,0.04696678654461239,0.7956950592119182,0.5040504630401511,0.3537019471757379],"extra":[0.023488367046745624,0.07051354413906395,0.059559590708161046,0.06966238446304142,0.03325808901058237,0.012924300500258612],"n":10,"medias":[6.7,1.9,1.3,1.3,25.0,6.1]},{"nombre":"Joel Embiid","prob":1.0,"m":[6.5421261025688695,6.473209653252709,6.755752243396991,3.0042477406541908],"r":[0.2123734455988008,0.30648586927473664,0.08291540000178477,0.08217948299698537,0.8446717368679831,0.49223932977513196,0.3374636563760932],"extra":[0.05934417425398537,0.21341229413338295,0.15366821069082948,0.0491341114149063,0.0426428598065059,0.03716222467521455],"n":6,"medias":[17.666666666666668,9.5,5.333333333333333,0.5,31.5,12.833333333333334]},{"nombre":"Dean Wade","prob":0.5,"m":[4.617960739706752,5.836100958571655,6.526043447679786,5.422135465106777],"r":[0.08716887356974633,0.14963478370632863,0.15244921392863378,0.047790841232298244,0.7732130779267051,0.5373476302190391,0.3374494933695542],"extra":[0.037775145100026816,0.11768956167900708,0.0820289620498248,0.0654687607523473,0.0287845133709562,0.019641498053257267],"n":2,"medias":[3.5,3.0,1.0,0.5,27.0,5.5]},{"nombre":"Anfernee Simons","prob":1.0,"m":[5.2610436742640925,5.108518464900631,7.061076663710645,3.889505105455778],"r":[0.03844288218088734,0.11298549457183665,0.23097731980015637,0.0312516578447782,0.7982850635907603,0.511799648960152,0.3313514792833895],"extra":[0.02235504528226757,0.05949954035053377,0.05947256725116339,0.05949928396707551,0.024872146115654525,0.004246484749299081],"n":10,"medias":[7.3,1.1,1.0,1.8,21.1,7.5]},{"nombre":"Jaylen Brown","prob":0.5,"m":[5.454089104758937,6.42286888585787,2.63653813243862,4.144756594092436],"r":[0.10758816070366548,0.2748109531242806,0.1301179192035756,0.036955515905797556,0.7997725684229885,0.5344565658455851,0.34425214918394026],"extra":[0.03236918638105107,0.10953163334388026,0.1091492099905665,0.09084536648234913,0.0369811746044633,0.01309345737682216],"n":2,"medias":[13.0,1.5,2.5,0.5,23.0,11.0]},{"nombre":"Dominick Barlow","prob":1.0,"m":[4.77775672287835,5.063575726061895,5.179414366553912,2.136254128993399],"r":[0.057780653549271914,0.29674028447592327,0.059621219204508046,0.035015221888094784,0.7244628402256381,0.5837992423742555,0.34469161583919133],"extra":[0.11526173947711232,0.1115244488547003,0.05521796387596406,0.11780173181226507,0.044481340255910974,0.04774758010937352],"n":8,"medias":[9.375,5.125,0.625,0.125,19.5,7.0]},{"nombre":"Jabari Walker","prob":0.5,"m":[4.4281752793447575,3.540405756172226,3.874202316911839,1.5839242768409167],"r":[0.10210472118791543,0.1735469101057106,0.1257402901981796,0.034646105333856196,0.7827080305576513,0.534153784637416,0.32973376262862325],"extra":[0.05626783780025864,0.16645673469470787,0.05769167266966405,0.09250392210044614,0.03391353273684528,0.005812733476291996],"n":10,"medias":[4.5,3.6,0.6,0.3,15.4,4.3]},{"nombre":"Adem Bona","prob":1.0,"m":[3.3773914686955666,4.055147025182898,3.4254019352103633,2.3340808215212134],"r":[0.04965514282021905,0.19214099464750253,0.05671842035028295,0.025282547241955233,0.8091465862367969,0.5429043045060119,0.3444194259601872],"extra":[0.10021906740740208,0.2031040710119547,0.06863902740588636,0.11330741491612006,0.024158088016450738,0.04545708134799487],"n":10,"medias":[3.6,5.1,0.7,0.0,14.4,3.1]},{"nombre":"Labaron Philon Jr.","prob":0.75,"m":[0.9416001492022454,3.8700407800600707,1.0144762436024182,2.385833102346684],"r":[0.09606462460837559,0.2653353349992277,0.12923556537131825,0.05965455142360395,0.7999226845736391,0.5583826108406496,0.33455197481045923],"extra":[0.020397073096406603,0.10159832348598996,0.11543600969447755,0.05534683691868563,0.042392718816708176,0.02339936803933682],"n":8,"medias":[4.75,0.875,1.25,0.125,10.0,4.375]},{"nombre":"Justin Edwards","prob":1.0,"m":[1.8967153116397595,1.4918264633905136,1.5214222711883625,1.9386844538146462],"r":[0.06677185317695167,0.1560896314331448,0.17442389180347584,0.04514772292896523,0.7798716630315052,0.5423368701878972,0.35274259196341434],"extra":[0.03443165277785007,0.09905028346351946,0.06542331827015122,0.08351396674273445,0.04468427527608093,0.018535786645164018],"n":7,"medias":[4.714285714285714,1.2857142857142858,0.2857142857142857,1.0,11.142857142857142,3.857142857142857]},{"nombre":"Tacko Fall","prob":1.0,"m":[0.4813463615524533,1.2302033491555073,0.8383196679125807,1.3423576293841724],"r":[0.08059148843056328,0.21512641865128201,0.09800510358108701,0.09664571320356044,0.7614198337063703,0.5677090393209501,0.34657894736842104],"extra":[0.03506046913595126,0.18650877396781246,0.07082466129714003,0.13718512074116151,0.019147809543859338,0.07400906623051239],"n":6,"medias":[3.0,2.0,0.16666666666666666,0.0,7.666666666666667,1.8333333333333333]},{"nombre":"Caleb Love","prob":1.0,"m":[0.4111852058302242,0.5045849799442779,0.5512848670013046,0.6544948437989258],"r":[0.09810806295281918,0.1715667518169846,0.17986861302416995,0.057001829670660926,0.8044952050464268,0.5471731419947983,0.333822627741407],"extra":[0.043911666869764596,0.09739984362061832,0.0899704223166523,0.07776403195032623,0.022911347740907015,0.013150300182650773],"n":3,"medias":[1.6666666666666667,0.6666666666666666,0.3333333333333333,0.0,9.333333333333334,3.0]},{"nombre":"Rayan Rupert","prob":1.0,"m":[0.35546080667685265,0.5857487884711042,0.5199522222441753,0.4426116599936856],"r":[0.08835252257894782,0.19146868756607904,0.16378970136665846,0.058444240539143974,0.7881103715117684,0.5472578129381945,0.3419048413586931],"extra":[0.05322342214591388,0.1754038360645549,0.09754073889723809,0.08625127027548488,0.03350519749483329,0.013618496597189545],"n":2,"medias":[5.0,5.0,1.0,0.5,15.5,5.0]}],"bajas":["Ariel Hukporti"],"partidos":["401910106","401910092","401938680","401909450","401910077","401910069","401910050","401909328","401909317","401910037"],"descanso":2,"km":1391,"altura":12.0,"ritmo":98.7996247777278,"defensa":0.004870920039205373,"fatiga":0.0041730000000000005,"orb":0.22729068286603754},{"equipo":"Dallas Mavericks","jugadores":[{"nombre":"Cooper Flagg","prob":1.0,"m":[9.737695175572755,9.102767731373389,10.541910794947418,8.381290086218291],"r":[0.263802232214386,0.3594462958042876,0.1465247159771212,0.08615669600385208,0.8605250124287543,0.551829665131191,0.3253726905514789],"extra":[0.04629401315801494,0.13557597544852282,0.23066599158873138,0.06510631195544866,0.06439860706965445,0.029867596114774273],"n":10,"medias":[28.6,6.6,8.9,1.6,36.8,19.3]},{"nombre":"Daniel Gafford","prob":1.0,"m":[7.873561113357338,7.249806679813484,6.441677657889563,7.255476421512652],"r":[0.11457111785801516,0.24571086741277537,0.05446608462403072,0.04682397688902259,0.6907942148899334,0.5938635017549048,0.37280500792519666],"extra":[0.10005842676787427,0.15695932203062038,0.08610870924298458,0.08520174720334125,0.059774564824912724,0.04496720013142308],"n":10,"medias":[12.7,7.5,2.4,0.6,28.1,7.8]},{"nombre":"Zaccharie Risacher","prob":1.0,"m":[5.858479731336239,6.435423126607296,6.90276297340206,5.689349411696772],"r":[0.06502811971080039,0.1920229175954878,0.12912103402776592,0.03499368847159884,0.7616894202257178,0.6101795335855598,0.3316356822557411],"extra":[0.0394778935733865,0.11488947112279387,0.05255275551658091,0.10763727978878437,0.04067151192064537,0.019611912529125426],"n":10,"medias":[9.7,4.1,1.0,0.8,24.8,7.8]},{"nombre":"Morez Johnson Jr.","prob":1.0,"m":[5.0829113298817585,6.802221416572575,5.332291566297524,3.669723109453984],"r":[0.05072713762235765,0.2628134535048054,0.07552945090427274,0.05394695459156828,0.8107019487604687,0.5296129351538357,0.3337124515719449],"extra":[0.07824040258210085,0.1670936886131304,0.08407479675144137,0.13868716153551797,0.04440026994764292,0.023844898471140036],"n":10,"medias":[7.4,5.5,1.7,0.3,20.4,6.7]},{"nombre":"Naji Marshall","prob":1.0,"m":[5.681817496320136,4.336230401658273,5.81912957781756,4.568569399703042],"r":[0.12751216941967183,0.19215207083625604,0.14408139479715865,0.051061072188905855,0.8049236879504589,0.5424420816618573,0.3408226027906962],"extra":[0.04186185366857612,0.0623167141863778,0.087700073356714,0.07733190786434192,0.07701000197708316,0.004442720993210988],"n":10,"medias":[8.7,1.7,1.8,0.8,20.3,6.9]},{"nombre":"Caleb Martin","prob":1.0,"m":[5.116103370442632,5.3756261192990875,4.546092703649889,3.4047672357391727],"r":[0.04341882798264949,0.1272244038427455,0.15472330866981654,0.036550742958243676,0.7823597016222981,0.5501830252193652,0.34443018726063923],"extra":[0.045260373294661684,0.10347206149142804,0.1254571116662657,0.06023088144983881,0.057555371344024234,0.01137572919410555],"n":7,"medias":[7.571428571428571,3.7142857142857144,3.4285714285714284,1.4285714285714286,24.714285714285715,6.571428571428571]},{"nombre":"Santi Aldama","prob":1.0,"m":[3.3407066086879627,5.192107130790208,2.624128397336848,4.433304887583481],"r":[0.07854867294076084,0.16425226633658283,0.1118944303588846,0.0378135638044719,0.7838689859779507,0.5739606692890368,0.3576933375751135],"extra":[0.059408894878362435,0.1219648476075866,0.07964301000133371,0.08259355280308368,0.03493812130582387,0.018174172024014244],"n":10,"medias":[6.3,2.9,1.0,0.7,15.4,4.0]},{"nombre":"Walter Clayton Jr.","prob":1.0,"m":[2.3823485959897446,4.008852053083522,3.668060284329325,3.820331148994536],"r":[0.11406871931602384,0.1685443542216384,0.1801182001192804,0.06084355830701675,0.8312721735891854,0.546451325991705,0.3582834795680141],"extra":[0.01796153393510185,0.09402104175480364,0.11462275496564743,0.08280188835187081,0.037627066010248116,0.012202141194201504],"n":10,"medias":[7.2,1.3,1.7,1.1,14.7,5.0]},{"nombre":"Max Christie","prob":1.0,"m":[2.7098590320902316,4.4239026613113035,2.996170911927414,3.6721177325902308],"r":[0.06026655965971191,0.10964874211035086,0.23629931700767962,0.040378802409246364,0.8228595232172029,0.5562189940385536,0.35163001012697626],"extra":[0.02883631970900589,0.1106103240310515,0.05175088690744696,0.08845678223117172,0.023158233571267426,0.035109935943494375],"n":10,"medias":[7.0,1.9,0.4,1.6,14.9,4.9]},{"nombre":"Moussa Cisse","prob":1.0,"m":[0.16888376240254976,0.16888376240254976,0.16888376240254976,0.25346767693917327],"r":[0.08431865904702222,0.20788203708790948,0.13663578011884198,0.050447368291246124,0.7953091684434968,0.5502326109709008,0.34657894736842104],"extra":[0.04185020473010629,0.13095419892445143,0.09441601650953922,0.07075092993154751,0.029494097578765484,0.030285450820094],"n":4,"medias":[0.5,0.25,0.0,0.0,2.5,0.25]},{"nombre":"Marcus Sasser","prob":1.0,"m":[0.045668973913542035,0.045668973913542035,0.045668973913542035,0.06571234934876537],"r":[0.09230708530834648,0.22757696989518456,0.15937802089705935,0.05522679773458852,0.7953091684434968,0.5326694289560732,0.34494556002494614],"extra":[0.04707553198346567,0.12736699395693296,0.10620459884509979,0.07958474005878642,0.03317666766140825,0.019042229367790535],"n":2,"medias":[0.0,0.0,0.0,0.0,1.0,1.0]}],"bajas":["Tarik Biberovic","Jett Howard","Kyrie Irving","Dereck Lively II","P.J. Washington"],"partidos":["401910122","401910109","401938765","401909451","401910079","401910065","401909332","401909316","401910033","401910025"],"descanso":0,"km":129,"altura":12.0,"ritmo":99.69528189878818,"defensa":-0.004932096279082887,"fatiga":0.014387,"orb":0.2852516989305708}],"simulaciones":10000,"semilla":3905832786,"variacion":3.2658451297523654,"avg":[0.04888091646622365,0.13225162053080028,0.11027763055974561,0.08263687879652656,0.034449019527905744,0.01977251416690448]},"cambio":{"total":0.0,"local":0.0,"personas":[]}},{"juego":{"id":"401910132","hora":"2026-12-17T20:00:00-06:00","estado":"STATUS_SCHEDULED","sede":"Ball Arena","ciudad":"Denver","local":"Denver Nuggets","idLocal":"7","ptsLocal":null,"qLocal":[],"visita":"Atlanta Hawks","idVisita":"1","ptsVisita":null,"qVisita":[]},"semilla":2843416418,"simulaciones":10000,"ritmo":101.06015787943846,"posesiones":105.3665,"prorroga":0.0245,"paliza":0.1903,"tramos":{"Q1":{"local":28.9824,"visita":28.705,"total":57.6874,"spread_local":-0.2774000000000001,"p_local":0.4927,"p_visita":0.4629,"empate":0.0444,"rango_local":[21,37],"rango_visita":[21,37],"rango_total":[46,69]},"Q2":{"local":29.5321,"visita":28.7841,"total":58.316199999999995,"spread_local":-0.7480000000000011,"p_local":0.5138,"p_visita":0.44,"empate":0.0462,"rango_local":[22,37],"rango_visita":[21,37],"rango_total":[47,70]},"Q3":{"local":29.3189,"visita":28.6396,"total":57.9585,"spread_local":-0.6792999999999978,"p_local":0.5122,"p_visita":0.4432,"empate":0.0446,"rango_local":[22,37],"rango_visita":[21,37],"rango_total":[46,70]},"Q4":{"local":29.2331,"visita":28.8921,"total":58.1252,"spread_local":-0.3410000000000011,"p_local":0.4943,"p_visita":0.4575,"empate":0.0482,"rango_local":[22,37],"rango_visita":[21,37],"rango_total":[47,70]},"1ª mitad":{"local":58.5145,"visita":57.4891,"total":116.0036,"spread_local":-1.0253999999999976,"p_local":0.52,"p_visita":0.4495,"empate":0.0305,"rango_local":[48,70],"rango_visita":[46,69],"rango_total":[100,132]},"2ª mitad":{"local":58.552,"visita":57.5317,"total":116.0837,"spread_local":-1.0202999999999989,"p_local":0.5179,"p_visita":0.4489,"empate":0.0332,"rango_local":[48,70],"rango_visita":[46,69],"rango_total":[99,133]},"Regulación":{"local":117.0665,"visita":115.0208,"total":232.0873,"spread_local":-2.0457000000000107,"p_local":0.5359,"p_visita":0.4396,"empate":0.0245,"rango_local":[101,133],"rango_visita":[99,132],"rango_total":[208,256]},"Final":{"local":117.3878,"visita":115.3457,"total":232.7335,"spread_local":-2.042100000000005,"p_local":0.548,"p_visita":0.452,"empate":0,"rango_local":[102,134],"rango_visita":[99,132],"rango_total":[209,257]}},"equipos":[{"equipo":"Denver Nuggets","jugadores":[{"id":"0-0","nombre":"Nikola Jokic","disponibilidad":1,"puntos":22.0666,"rebotes":11.7497,"asistencias":6.9439,"triples":1.3663,"minutos":34.69633031050734,"tiros":16.301},{"id":"0-1","nombre":"Jamal Murray","disponibilidad":1,"puntos":21.7362,"rebotes":4.8077,"asistencias":3.9484,"triples":2.3504,"minutos":34.40465088252215,"tiros":15.9027},{"id":"0-2","nombre":"Christian Braun","disponibilidad":1,"puntos":12.2966,"rebotes":6.3266,"asistencias":3.0116,"triples":1.523,"minutos":32.24179592454358,"tiros":9.5553},{"id":"0-3","nombre":"Cameron Johnson","disponibilidad":1,"puntos":13.918,"rebotes":5.229,"asistencias":3.8214,"triples":2.3182,"minutos":32.31831127165624,"tiros":11.3964},{"id":"0-4","nombre":"DeMar DeRozan","disponibilidad":1,"puntos":11.8325,"rebotes":4.0372,"asistencias":2.3161,"triples":0.5271,"minutos":23.417797275680073,"tiros":7.936},{"id":"0-5","nombre":"Trevon Brazile","disponibilidad":1,"puntos":6.6767,"rebotes":5.0884,"asistencias":0.9301,"triples":0.8343,"minutos":20.592252839300837,"tiros":5.04},{"id":"0-6","nombre":"Julian Strawther","disponibilidad":1,"puntos":10.6262,"rebotes":4.5648,"asistencias":2.4932,"triples":1.5418,"minutos":18.93046706849983,"tiros":8.4206},{"id":"0-7","nombre":"Ryan Nembhard","disponibilidad":1,"puntos":6.7077,"rebotes":2.5143,"asistencias":3.3595,"triples":0.7549,"minutos":17.52070564716758,"tiros":5.8487},{"id":"0-8","nombre":"Marvin Bagley III","disponibilidad":1,"puntos":7.2979,"rebotes":4.441,"asistencias":1.2019,"triples":0.6638,"minutos":16.34575395501079,"tiros":6.0808},{"id":"0-9","nombre":"Tyus Jones","disponibilidad":1,"puntos":1.6182,"rebotes":0.7189,"asistencias":0.5808,"triples":0.1827,"minutos":4.191342545916606,"tiros":1.3899},{"id":"0-10","nombre":"Alpha Diallo","disponibilidad":1,"puntos":1.3614,"rebotes":0.7362,"asistencias":0.36,"triples":0.1592,"minutos":3.1388243800651203,"tiros":1.1539},{"id":"0-11","nombre":"Bryce Hopkins","disponibilidad":1,"puntos":0.9485,"rebotes":0.5207,"asistencias":0.2261,"triples":0.1072,"minutos":2.2048028631143275,"tiros":0.7849},{"id":"0-12","nombre":"DaRon Holmes II","disponibilidad":1,"puntos":0.3013,"rebotes":0.1465,"asistencias":0.0767,"triples":0.0423,"minutos":0.6619650360152369,"tiros":0.2444}],"bajas":["Kris Dunn","Rui Hachimura","Derrick Jones Jr.","Spencer Jones","Cam Whitmore"],"partidos":["401910116","401910096","401937114","401937102","401910077","401910062","401910057","401909334","401909316","401910032"],"descanso":1,"km":1579,"altura":1609,"ritmo":101.62890462155744,"defensa":0.004427507989567714,"fatiga":0.004737,"orb":0.21199915195825528},{"equipo":"Atlanta Hawks","jugadores":[{"id":"1-0","nombre":"Dyson Daniels","disponibilidad":1,"puntos":11.8691,"rebotes":11.8509,"asistencias":6.0996,"triples":0.9393,"minutos":35.7661480179724,"tiros":9.8228},{"id":"1-1","nombre":"Nickeil Alexander-Walker","disponibilidad":1,"puntos":22.3822,"rebotes":4.6701,"asistencias":2.9456,"triples":2.9727,"minutos":35.14684851437274,"tiros":18.2019},{"id":"1-2","nombre":"Onyeka Okongwu","disponibilidad":1,"puntos":16.5201,"rebotes":9.8066,"asistencias":3.3028,"triples":2.4681,"minutos":33.84066681684817,"tiros":13.7994},{"id":"1-3","nombre":"Aaron Wiggins","disponibilidad":1,"puntos":17.7181,"rebotes":5.0143,"asistencias":2.3347,"triples":3.0168,"minutos":31.502268861809767,"tiros":16.2082},{"id":"1-4","nombre":"Kingston Flemings","disponibilidad":1,"puntos":12.1601,"rebotes":4.9105,"asistencias":6.5884,"triples":0.8312,"minutos":31.09338569826219,"tiros":10.1396},{"id":"1-5","nombre":"Corey Kispert","disponibilidad":1,"puntos":11.7775,"rebotes":6.4392,"asistencias":1.5868,"triples":2.0386,"minutos":21.73290118477401,"tiros":9.9568},{"id":"1-6","nombre":"Zuby Ejiofor","disponibilidad":1,"puntos":8.8649,"rebotes":5.8962,"asistencias":1.8557,"triples":0.9442,"minutos":21.6415674062591,"tiros":6.7836},{"id":"1-7","nombre":"Luguentz Dort","disponibilidad":1,"puntos":9.3135,"rebotes":3.3505,"asistencias":1.1302,"triples":1.3693,"minutos":20.553950012807714,"tiros":7.6182},{"id":"1-8","nombre":"Jock Landale","disponibilidad":1,"puntos":3.0729,"rebotes":1.7841,"asistencias":0.5731,"triples":0.4413,"minutos":6.026367026974528,"tiros":2.447},{"id":"1-9","nombre":"RayJ Dennis","disponibilidad":1,"puntos":0.9647,"rebotes":0.4665,"asistencias":0.2203,"triples":0.0921,"minutos":1.9045467568141687,"tiros":0.7512},{"id":"1-10","nombre":"Dorian Finney-Smith","disponibilidad":1,"puntos":0.4916,"rebotes":0.2217,"asistencias":0.1231,"triples":0.0628,"minutos":1.0385184539407557,"tiros":0.4077},{"id":"1-11","nombre":"Jalen Wilson","disponibilidad":1,"puntos":0.211,"rebotes":0.0936,"asistencias":0.0511,"triples":0.027,"minutos":0.41783124916476955,"tiros":0.1635}],"bajas":["Mouhamed Gueye","Jalen Johnson","CJ McCollum","Asa Newell","Henri Veesaar"],"partidos":["401910112","401910097","401937079","401909450","401910085","401910070","401910056","401909330","401910029","401909305"],"descanso":2,"km":943,"altura":1609,"ritmo":100.4914111373195,"defensa":-0.014312252727602915,"fatiga":0.002829,"orb":0.2816638805520416}],"config":{"juego":{"id":"401910132","hora":"2026-12-17T20:00:00-06:00","estado":"STATUS_SCHEDULED","sede":"Ball Arena","ciudad":"Denver","local":"Denver Nuggets","idLocal":"7","ptsLocal":null,"qLocal":[],"visita":"Atlanta Hawks","idVisita":"1","ptsVisita":null,"qVisita":[]},"teams":[{"equipo":"Denver Nuggets","jugadores":[{"nombre":"Nikola Jokic","prob":1.0,"m":[11.15986126920112,6.06295521377937,10.984439665907745,6.916142398463601],"r":[0.16542340701606068,0.35599598789476583,0.1163344020740156,0.0965926158860463,0.8027929987154605,0.5650579627126595,0.34490121158294135],"extra":[0.038645850886172346,0.22113153944732064,0.21823772265044236,0.07697860046689683,0.039127522363053654,0.01502745317002471],"n":10,"medias":[23.9,10.4,8.4,1.3,35.6,16.8]},{"nombre":"Jamal Murray","prob":1.0,"m":[7.907015476835842,6.80996029865209,10.041111162364945,6.385433451270592],"r":[0.15580048440709973,0.2714037870490139,0.1910510908785043,0.0542896280994077,0.8796051195778616,0.5631222726150796,0.3608029892965422],"extra":[0.009368252655992539,0.09730770129817748,0.11644040368183031,0.061576437987002734,0.04427612184566587,0.029847321733045756],"n":9,"medias":[26.77777777777778,3.3333333333333335,4.111111111111111,3.0,35.44444444444444,17.666666666666668]},{"nombre":"Christian Braun","prob":1.0,"m":[9.001540137644703,6.207564433638597,8.581208150484372,4.808242711270546],"r":[0.07505149086888603,0.1625664042289017,0.13345347545461225,0.04354246824301291,0.7931972140251371,0.5708475791540234,0.35596069647124756],"extra":[0.024003362901782187,0.1269264964746783,0.08640110441064712,0.0923211746371209,0.026987028511319004,0.010933516174605296],"n":9,"medias":[13.222222222222221,4.777777777777778,2.7777777777777777,1.6666666666666667,32.111111111111114,9.222222222222221]},{"nombre":"Cameron Johnson","prob":1.0,"m":[6.5601957398922215,8.373665668204106,7.66009157059821,4.403734685638374],"r":[0.07536386882844857,0.1473332963364041,0.20182530330264417,0.05039188991924384,0.8121931711582027,0.5446338343785205,0.35091989425842934],"extra":[0.03487570925212906,0.0897080519823046,0.11078736816844947,0.040130210144676035,0.04894405095839028,0.01817843603431188],"n":10,"medias":[12.4,3.0,3.0,2.3,28.0,10.0]},{"nombre":"DeMar DeRozan","prob":1.0,"m":[4.522816467368186,6.332685730596844,3.7521099539326594,4.611550070875839],"r":[0.1841238016726316,0.2745531208066891,0.06544152530968078,0.05770175080157474,0.8580354743349821,0.5475354712894239,0.3394585779394183],"extra":[0.014385037091104457,0.11668443558650597,0.08941517999377518,0.07463450337171551,0.04054252823338827,0.004690655415593173],"n":9,"medias":[10.555555555555555,2.3333333333333335,1.5555555555555556,0.1111111111111111,20.444444444444443,6.777777777777778]},{"nombre":"Trevon Brazile","prob":1.0,"m":[4.110647683023895,6.041933306742186,4.074669968211906,2.9324403206151697],"r":[0.08190700559239313,0.13285980205370615,0.1094540563939542,0.02449108234044228,0.7618511471792152,0.5544484176437364,0.3619992417925238],"extra":[0.06794748789665321,0.12339726462287649,0.03956016751961986,0.08964336653713155,0.03487828522565915,0.03455597382844881],"n":10,"medias":[5.3,3.2,0.2,0.8,16.3,3.3]},{"nombre":"Julian Strawther","prob":1.0,"m":[2.348708162590491,5.521798140005616,3.0741367478338377,4.638289011591236],"r":[0.11049084798076413,0.2076062899263899,0.23345176144012844,0.06311568646589301,0.8011748028722533,0.5679405450254795,0.345917607233356],"extra":[0.035252101870856895,0.14841426369115987,0.1215851590308982,0.12467578852239611,0.0323770607248109,0.005391567813718565],"n":8,"medias":[11.0,3.25,2.25,1.625,18.25,8.5]},{"nombre":"Ryan Nembhard","prob":1.0,"m":[3.1534938887523865,3.9185384077536063,2.544266295002492,4.483020733558006],"r":[0.05121215902153031,0.2038076753628661,0.1260829550353272,0.08285511845368082,0.7885070989250788,0.5290043546716179,0.33555359679612284],"extra":[0.021887180791524626,0.08758282506212309,0.17114179701459173,0.1202574626650693,0.04858559786238514,0.009684850607102162],"n":8,"medias":[4.75,1.25,3.25,0.375,16.25,5.25]},{"nombre":"Marvin Bagley III","prob":1.0,"m":[1.3518126800708368,6.804961647202925,1.6990466609097135,3.8941131687850996],"r":[0.048048070391554745,0.25765351400451825,0.10810172348886682,0.027268474445782547,0.7895539187203491,0.5513182731404593,0.3682244525143817],"extra":[0.0891725551331861,0.12286497738212693,0.06702291244427229,0.112306614304517,0.03195264399859861,0.01936716381446094],"n":10,"medias":[6.3,3.2,0.6,0.6,13.3,4.9]},{"nombre":"Tyus Jones","prob":1.0,"m":[0.707403504558123,0.8886826812564171,0.6811107951448856,1.0556862776299605],"r":[0.060940706365270346,0.1988508967731741,0.12663789892392507,0.06284900679579397,0.7953091684434968,0.5254796654442068,0.339645260175554],"extra":[0.039137696816966806,0.09294848859579567,0.11587882178154688,0.07405237907305724,0.032304160587352755,0.020349968049199654],"n":5,"medias":[0.8,0.4,1.0,0.0,7.6,2.0]},{"nombre":"Alpha Diallo","prob":1.0,"m":[0.36603555550845074,0.6472518910634841,0.6671180372172935,0.8171918022402594],"r":[0.08003931468303652,0.2087388767228456,0.15501776871119227,0.056629119187990566,0.7751755389077525,0.5497601889954716,0.336197398230705],"extra":[0.04458023409090336,0.13814993405894957,0.09397358565032457,0.09188465992168939,0.033793933106933405,0.03890451973074326],"n":5,"medias":[1.6,1.0,0.4,0.0,5.6,2.0]},{"nombre":"Bryce Hopkins","prob":1.0,"m":[0.5223232553835603,0.45273771469759855,0.41794494435461776,0.38315217401163687],"r":[0.07336430649898223,0.21600573695181655,0.13256694157081944,0.05757579330725423,0.7953091684434968,0.5282986616901062,0.3437190574916442],"extra":[0.038634515218402395,0.1415207856492115,0.0871612707804658,0.08997570094326367,0.027227827656005024,0.015627806406109394],"n":1,"medias":[2.0,3.0,0.0,0.0,17.0,5.0]},{"nombre":"DaRon Holmes II","prob":1.0,"m":[0.11632602814254822,0.11632602814254822,0.11632602814254822,0.17161975269715418],"r":[0.08780089329418389,0.1930121982650396,0.16947577426306465,0.0525307689943454,0.7953091684434968,0.542192046556741,0.3418546674697338],"extra":[0.045173468871282214,0.12222079484440326,0.10191345562703787,0.08723379650272872,0.042700818849804964,0.01827283770022675],"n":2,"medias":[0.0,0.0,0.0,0.0,3.0,1.0]}],"bajas":["Kris Dunn","Rui Hachimura","Derrick Jones Jr.","Spencer Jones","Cam Whitmore"],"partidos":["401910116","401910096","401937114","401937102","401910077","401910062","401910057","401909334","401909316","401910032"],"descanso":1,"km":1579,"altura":1609.0,"ritmo":101.62890462155744,"defensa":0.004427507989567714,"fatiga":0.004737,"orb":0.21199915195825528},{"equipo":"Atlanta Hawks","jugadores":[{"nombre":"Dyson Daniels","prob":1.0,"m":[9.847972609251249,7.999186671797536,9.667035087507715,6.527892082621015],"r":[0.06392838975306399,0.1725638115459289,0.07248533397982446,0.05979554939781661,0.7109220745486409,0.5464757606104776,0.3308087660201865],"extra":[0.08913241103594549,0.1728776673960911,0.16755827885281804,0.0766479739571775,0.07135464733040878,0.014614602231284739],"n":10,"medias":[9.1,9.2,6.1,0.7,34.2,7.7]},{"nombre":"Nickeil Alexander-Walker","prob":1.0,"m":[8.148775194596059,8.962213049975572,8.08583206252493,6.740847612167302],"r":[0.14840555124464147,0.22955645017144125,0.23665376587943973,0.04355901205052653,0.8945344030845479,0.5032873001993919,0.32662797948238126],"extra":[0.023528386171421667,0.08104217544970875,0.08787666716031303,0.07650514122150621,0.027112480562374915,0.019473613572583474],"n":10,"medias":[18.9,2.9,2.6,2.5,31.4,15.7]},{"nombre":"Onyeka Okongwu","prob":1.0,"m":[8.907079778457163,7.996766591353565,8.40434845547475,5.23367041631575],"r":[0.05987729228766964,0.1640780003402239,0.20084121856050516,0.04886858007471436,0.8121790496740701,0.6121925675040873,0.331101373664727],"extra":[0.045417688604029255,0.18315078437511084,0.09956996554211321,0.09204803900821214,0.021616139672929097,0.029400270318534528],"n":10,"medias":[13.2,7.4,2.8,1.8,30.6,10.6]},{"nombre":"Aaron Wiggins","prob":1.0,"m":[4.899500498301799,8.1737238792027,7.051356309330094,7.988372057317502],"r":[0.047243590448679644,0.21752606858442416,0.2418085232320105,0.05907252938747091,0.7766887014033974,0.49935078232009744,0.36058174782147256],"extra":[0.016413272729604522,0.10906424970866076,0.07684221925214901,0.061077717140364626,0.035910203780437154,0.013190519325687688],"n":10,"medias":[14.5,3.1,2.0,2.8,27.1,12.8]},{"nombre":"Kingston Flemings","prob":1.0,"m":[6.569452416938604,6.3772361301864,8.37278026956883,5.747105816614679],"r":[0.08404523294737674,0.212910460567511,0.07638788256536055,0.06445444901145615,0.8381746870743303,0.5105830724210401,0.32058732189313227],"extra":[0.025776467882468266,0.09949818497872864,0.21016567713328266,0.09327720410796585,0.02395420552008286,0.0068202580676262154],"n":9,"medias":[8.0,3.4444444444444446,6.333333333333333,0.2222222222222222,28.555555555555557,7.777777777777778]},{"nombre":"Corey Kispert","prob":1.0,"m":[3.565462241107671,5.304301741538318,4.543808633195894,4.669162709267193],"r":[0.08043945840765888,0.1561207482599004,0.2551746105589195,0.05426729327791967,0.820242672793058,0.5624340137663175,0.3393521761743395],"extra":[0.07433722660713656,0.15782867489374672,0.06942842417487473,0.07187515268476931,0.01132572016005414,0.009464412293049404],"n":10,"medias":[9.5,4.3,1.1,1.7,17.7,7.8]},{"nombre":"Zuby Ejiofor","prob":1.0,"m":[4.1766594664254715,4.4841629406926895,4.115333758659379,5.15388565610899],"r":[0.10539984962608268,0.15917439940496406,0.12021806472158524,0.04805615916992438,0.7649835781630014,0.5611853346872845,0.32842208802506123],"extra":[0.0971328909828194,0.11798338524484817,0.07967173855306212,0.09549837445582939,0.023838468348464713,0.010978374057961676],"n":10,"medias":[5.8,3.9,1.4,0.4,17.7,4.5]},{"nombre":"Luguentz Dort","prob":1.0,"m":[4.43463418389607,4.989837209059577,3.920750045013653,3.9773789778280304],"r":[0.0943147151107415,0.155705556028673,0.17824228696155525,0.05618285050717322,0.8249233803703881,0.5239782448328536,0.33974106209046107],"extra":[0.04928585005029617,0.07836074467957932,0.05053969229294622,0.10239555083604779,0.049569753374927014,0.0135502807614351],"n":8,"medias":[10.0,2.875,0.75,1.5,25.0,8.0]},{"nombre":"Jock Landale","prob":1.0,"m":[1.3471445747289152,1.781588129700598,1.0593525206774344,0.8926954598862286],"r":[0.07122220259171165,0.19415790825177273,0.17064036954200584,0.057344001860923054,0.8061701810816235,0.5466166135493766,0.38596068299372616],"extra":[0.05157480267139447,0.18226960205840395,0.0831431683621105,0.06839047460725707,0.030528823000246817,0.023896426399592784],"n":3,"medias":[9.333333333333334,3.6666666666666665,0.6666666666666666,2.0,12.666666666666666,4.666666666666667]},{"nombre":"RayJ Dennis","prob":1.0,"m":[0.41760536411547156,0.2635370025009908,0.39834681891366136,0.46391456781621704],"r":[0.1133668503299609,0.22504578600224265,0.12853521784003627,0.07105611622740916,0.8084260039386336,0.5573979352315102,0.3451416482842523],"extra":[0.037720711670094595,0.15437158800991896,0.10161105591635695,0.08028107884185809,0.04309518960578485,0.015258169441197565],"n":3,"medias":[4.0,1.6666666666666667,0.6666666666666666,0.0,7.0,2.0]},{"nombre":"Dorian Finney-Smith","prob":1.0,"m":[0.18350892290738485,0.26203785960917486,0.18350892290738485,0.2273681776823702],"r":[0.08295665905021442,0.19010653806755753,0.1605249320532918,0.06699769783089174,0.7953091684434968,0.5450340196573153,0.3417822118548926],"extra":[0.041115039538444774,0.12318160564903059,0.10175602804843624,0.07850665623270181,0.05285848392905044,0.01663118780329084],"n":3,"medias":[0.6666666666666666,0.3333333333333333,0.3333333333333333,0.0,3.6666666666666665,1.3333333333333333]},{"nombre":"Jalen Wilson","prob":1.0,"m":[0.07597478983232456,0.07597478983232456,0.07597478983232456,0.10940369735854735],"r":[0.0901866636555879,0.19825682351580193,0.1650233536411921,0.05395816166686132,0.7953091684434968,0.542192046556741,0.34337220832025445],"extra":[0.045470619968580143,0.12302476328446538,0.10258384238115871,0.10012732911304797,0.032045599560842554,0.01839303643432975],"n":1,"medias":[0.0,0.0,0.0,0.0,3.0,1.0]}],"bajas":["Mouhamed Gueye","Jalen Johnson","CJ McCollum","Asa Newell","Henri Veesaar"],"partidos":["401910112","401910097","401937079","401909450","401910085","401910070","401910056","401909330","401910029","401909305"],"descanso":2,"km":943,"altura":1609.0,"ritmo":100.4914111373195,"defensa":-0.014312252727602915,"fatiga":0.002829,"orb":0.2816638805520416}],"simulaciones":10000,"semilla":2843416418,"variacion":3.2658451297523654,"avg":[0.04888091646622365,0.13225162053080028,0.11027763055974561,0.08263687879652656,0.034449019527905744,0.01977251416690448]},"cambio":{"total":0.0,"local":0.0,"personas":[]}}],"avisos":[],"picks_permitidos":false,"manual":false,"anterior":"2026-12-17T14:47:07.360938-06:00"};
+const $=id=>document.getElementById(id),pct=n=>(100*n).toFixed(1)+'%',fmt=n=>n.toFixed(1),range=v=>v.join('–'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const clock=x=>x?new Date(x).toLocaleTimeString('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}):'sin hora';
+$('theme').onclick=()=>document.body.classList.toggle('light');
+$('day').textContent='Proyecciones · '+data.fecha.split('-').reverse().join('/');
+$('stamp').textContent='Cálculo '+clock(data.hora)+' · Lesiones '+clock(data.reporte)+' · CDMX';
+$('warn').textContent=data.avisos.join(' / ');
+if(data.fuente?.startsWith('https://ak-static.cms.nba.com/'))$('source').href=data.fuente;
+const short=s=>s.split(' ').at(-1);
+function show(i){
+const r=current(i),g=r.juego,f=r.tramos.Final,[home,away]=r.equipos;
+Array.from($('tabs').children).forEach((el,k)=>el.setAttribute('aria-pressed',i===k));
+const card=(t,v,ran,label)=>'<div><small>'+label+'</small><div>'+esc(t)+'</div><b>'+fmt(v)+'</b><small>P10–90 · '+range(ran)+'</small></div>';
+const stat=(s,v)=>'<div><small>'+s+'</small><b>'+v+'</b></div>';
+$('main').innerHTML=`<section><div class="line"><small>${clock(g.hora)} · ${esc(g.sede)}</small><small>${r.simulaciones.toLocaleString('es-MX')} corridas</small></div>
+<div class="teams">${card(g.local,f.local,f.rango_local,'LOCAL')}${card(g.visita,f.visita,f.rango_visita,'VISITA')}</div>
+<div class="line"><strong>${pct(f.p_local)}</strong><small>Probabilidad de ganar</small><em>${pct(f.p_visita)}</em></div><div class="bar"><i style="width:${f.p_local*100}%"></i><i></i></div>
+<div class="stats">${stat('Total',fmt(f.total))}${stat('Spread local',(f.spread_local>0?'+':'')+fmt(f.spread_local))}${stat('Prórroga',pct(r.prorroga))}</div>
+<p>El 80 % central de los totales simulados va de ${range(f.rango_total)} puntos.</p>
+<small>El spread negativo favorece al local. Es una estimación del modelo.</small></section>
+<section><h2>Marcador por tramo</h2><table><thead><tr><th>Tramo</th><th>Local</th><th>Visita</th><th>Total</th><th>Empate</th></tr></thead><tbody>${Object.entries(r.tramos).map(([k,x])=>`<tr><td>${k}</td><td>${fmt(x.local)}</td><td>${fmt(x.visita)}</td><td>${fmt(x.total)}</td><td>${pct(x.empate)}</td></tr>`).join('')}</tbody></table>
+<small>Solo el final incluye prórrogas. Son medias, con redondeo independiente.</small></section>
+<section><h2>¿Por qué este marcador?</h2><p>Ritmo estimado de ${fmt(r.ritmo)} posesiones por equipo en 48 minutos. Los tiros, pérdidas y minutos recientes se ajustan por rival, descanso, localía y disponibilidad.</p>
+${r.equipos.map(t=>`<details><summary>${esc(t.equipo)} · ${t.partidos.length} partidos</summary><p>Descanso en días · ${t.descanso??'s/d'} &nbsp; Viaje estimado · ${t.km??'s/d'} km</p><p>Bajas excluidas · ${esc(t.bajas.join(', ')||'Ninguna reportada')}</p><table><thead><tr><th>Jugador</th><th>Min</th><th>Pts</th><th>Activo*</th></tr></thead><tbody>${t.jugadores.map(p=>`<tr><td>${esc(p.nombre)}</td><td>${fmt(p.minutos)}</td><td>${fmt(p.puntos)}</td><td>${pct(p.disponibilidad)}</td></tr>`).join('')}</tbody></table></details>`).join('')}
+<small>* Supuesto de participación según el reporte. Las medias incluyen los escenarios sin jugar. Los minutos por cuarto se estiman con intervenciones registradas. Los quintetos no están confirmados.</small></section>`;
+decorate(i,r);ui(i);
+}
+data.partidos.forEach((r,i)=>{const el=document.createElement('button');el.textContent=short(r.juego.visita)+' @ '+short(r.juego.local);el.onclick=()=>show(i);$('tabs').append(el)});
+"use strict";
+const metrics = {
+  PTS: [0],
+  REB: [1],
+  AST: [2],
+  "3PM": [3],
+  PR: [0, 1],
+  PA: [0, 2],
+  RA: [1, 2],
+  PRA: [0, 1, 2],
+};
+function runModel(cfg, changes = {}, keep = true) {
+  const { teams, semilla, simulaciones: N, juego } = cfg;
+  let state = semilla >>> 0;
+  function rand() {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+    return (state + 0.5) / 4294967296;
+  }
+  function normal() {
+    return (
+      Math.sqrt(-2 * Math.log(rand())) * Math.cos(6.283185307179586 * rand())
+    );
+  }
+  const clip = (v, a, b) => Math.max(a, Math.min(b, v)),
+    sum = (a) => a.reduce((s, x) => s + x, 0);
+  const roster = teams.map((t, i) =>
+    t.jugadores.map((p, j) => {
+      const id = i + "-" + j,
+        c = changes[id] || {},
+        cap = c.cap ?? null,
+        prob = c.prob ?? p.prob;
+      if (
+        !(prob >= 0 && prob <= 1) ||
+        (cap !== null && !(cap >= 1 && cap <= 48))
+      )
+        throw Error("Límite fuera de rango");
+      return {
+        ...p,
+        id,
+        prob,
+        cap,
+        s: [0, 0, 0, 0, 0, 0],
+        samples: keep ? new Float32Array(N * 6) : null,
+      };
+    }),
+  );
+  for (const team of roster)
+    if (team.filter((p) => p.prob === 1 && p.cap === null).length < 5)
+      throw Error(
+        "Se necesitan cinco jugadores disponibles sin tope por equipo, incluso para prórrogas.",
+      );
+  function assign(team, q, large) {
+    const dur = q < 4 ? 12 : 5,
+      goal = 5 * dur;
+    let remain = goal,
+      total = 0,
+      capacity = 0;
+    for (const p of team) {
+      const base = p.m[Math.min(q, 3)];
+      p.weight =
+        p.on *
+        base *
+        (large ? (base > 6 ? 0.68 : 1.45) : 1) *
+        (p.foul >= 4 ? 0.6 : 1);
+      p.min = 0;
+      p.limit = p.on === 0 ? 0 : p.cap === null ? dur : q >= 4 ? 0 : p.cap / 4;
+      capacity += Math.min(10.25, p.limit);
+      total += p.weight;
+    }
+    for (let round = 0; round < team.length + 1 && remain > 1e-7; round++) {
+      let hit = false,
+        f = remain / total;
+      for (const p of team) {
+        if (p.weight === 0) continue;
+        const lim = capacity >= goal ? Math.min(10.25, p.limit) : p.limit;
+        if (p.weight * f >= lim) {
+          p.min = lim;
+          remain -= lim;
+          total -= p.weight;
+          p.weight = 0;
+          hit = true;
+        }
+      }
+      if (!hit) {
+        for (const p of team) if (p.weight > 0) p.min = p.weight * f;
+        remain = 0;
+      }
+    }
+    if (Math.abs(sum(team.map((p) => p.min)) - goal) > 1e-5)
+      throw Error("Revisar límites de minutos");
+    const totals = [0, 0, 0, 0, 0];
+    for (const p of team) {
+      const m = p.min,
+        r = p.r,
+        x = p.extra;
+      p.row[4] += m;
+      const foulRate = m * x[3];
+      let product = rand(),
+        threshold = Math.exp(-foulRate);
+      while (product > threshold) {
+        p.foul++;
+        product *= rand();
+      }
+      p.w = [
+        m * (r[0] * 0.44 + r[1] + r[2] + r[3]),
+        m * x[0],
+        m * x[1],
+        m * x[2],
+        m * (x[4] + x[5]),
+      ];
+      for (let k = 0; k < 5; k++) totals[k] += p.w[k];
+    }
+    return totals;
+  }
+  function draw(team, total, k, exclude = null) {
+    let n = rand() * (total - (exclude ? exclude.w[k] : 0)),
+      last = null;
+    for (const p of team)
+      if (p !== exclude && p.w[k] > 0) {
+        last = p;
+        n -= p.w[k];
+        if (n <= 0) return p;
+      }
+    if (!last) throw Error("Sin jugadores elegibles");
+    return last;
+  }
+  const qs = Array.from({ length: 8 }, () => [
+    new Int16Array(N),
+    new Int16Array(N),
+  ]);
+  let ots = 0,
+    blows = 0,
+    possTotal = 0;
+  const pace = (teams[0].ritmo + teams[1].ritmo) / 2,
+    edge = 0.014 + Math.max(0, teams[0].altura - 1000) * 0.000004;
+  for (let n = 0; n < N; n++) {
+    for (const team of roster)
+      for (const p of team) {
+        p.on = rand() < p.prob ? Math.exp(0.16 * normal()) : 0;
+        p.row = [0, 0, 0, 0, 0, 0];
+        p.foul = 0;
+      }
+    const speed = clip(pace + 0.8 * cfg.variacion * normal(), 75, 130),
+      scores = [0, 0];
+    let q = 0;
+    for (; q < 4 || scores[0] === scores[1]; q++) {
+      if (q > 19) throw Error("Prórrogas sin resolver");
+      if (q === 4) ots++;
+      const large = q === 3 && Math.abs(scores[0] - scores[1]) >= 20;
+      if (large) blows++;
+      const dur = q < 4 ? 12 : 5,
+        weights = roster.map((t) => assign(t, q, large));
+      const flow = (weights[0][0] + weights[1][0]) / (2 * dur * 5);
+      const poss = Math.max(
+        1,
+        Math.round(
+          ((speed * dur) / 48) *
+            clip(1 + 0.15 * (flow / 0.235 - 1), 0.96, 1.04) +
+            normal() * (q < 4 ? 1.25 : 0.8),
+        ),
+      );
+      possTotal += poss;
+      for (let i = 0; i < 2; i++) {
+        const team = roster[i],
+          opp = roster[1 - i],
+          w = weights[i],
+          v = weights[1 - i];
+        const def = clip(
+          v[4] / (5 * dur * (cfg.avg[4] + cfg.avg[5])) - 1,
+          -0.6,
+          0.6,
+        );
+        const adj =
+          (teams[1 - i].defensa +
+            edge * (1 - 2 * i) -
+            teams[i].fatiga -
+            0.035 * def) /
+          2.15;
+        const share = w[1] / (w[1] + v[2]),
+          oreb = clip(0.55 * teams[i].orb + 0.45 * share, 0.1, 0.48);
+        const astRate = clip(
+          (0.64 * w[3]) / (5 * dur * cfg.avg[2]),
+          0.34,
+          0.85,
+        );
+        const start = scores[i];
+        for (let k = 0; k < poss; k++) {
+          let repeat = true;
+          while (repeat) {
+            repeat = false;
+            const p = draw(team, w[0], 0),
+              r = p.r;
+            let u = rand() * (r[0] * 0.44 + r[1] + r[2] + r[3]);
+            if (u < r[3]) break;
+            u -= r[3];
+            if (u < r[0] * 0.44) {
+              for (let ft = 0; ft < 2; ft++) {
+                if (rand() < r[4]) {
+                  p.row[0]++;
+                  scores[i]++;
+                } else if (ft === 1) {
+                  repeat = rand() < 0.13;
+                  draw(
+                    repeat ? team : opp,
+                    repeat ? w[1] : v[2],
+                    repeat ? 1 : 2,
+                  ).row[1]++;
+                }
+              }
+            } else {
+              const three = u >= r[0] * 0.44 + r[1];
+              p.row[5]++;
+              if (rand() < clip(r[three ? 6 : 5] + adj, 0.05, 0.92)) {
+                const value = three ? 3 : 2;
+                p.row[0] += value;
+                scores[i] += value;
+                if (three) p.row[3]++;
+                if (rand() < astRate) draw(team, w[3], 3, p).row[2]++;
+              } else {
+                repeat = rand() < oreb;
+                draw(repeat ? team : opp, repeat ? w[1] : v[2], repeat ? 1 : 2)
+                  .row[1]++;
+              }
+            }
+          }
+        }
+        if (q < 4) {
+          qs[q][i][n] = scores[i] - start;
+          qs[4 + (q >> 1)][i][n] += scores[i] - start;
+          qs[6][i][n] = scores[i];
+        }
+        qs[7][i][n] = scores[i];
+      }
+    }
+    for (let i = 0; i < 2; i++) {
+      let total = 0,
+        min = 0;
+      for (const p of roster[i]) {
+        const z = p.row;
+        total += z[0];
+        min += z[4];
+        if (
+          z[3] * 3 > z[0] ||
+          z[3] > z[5] ||
+          (!p.on && sum(z)) ||
+          (p.cap !== null && z[4] > p.cap + 1e-6)
+        )
+          throw Error("Estadística individual inconsistente");
+        for (let k = 0; k < 6; k++) {
+          p.s[k] += z[k];
+          if (keep) p.samples[n * 6 + k] = z[k];
+        }
+      }
+      if (total !== scores[i] || Math.abs(min - 240 - 25 * (q - 4)) > 0.00001)
+        throw Error("Error de totales");
+    }
+  }
+  const tramos = {};
+  function range(a) {
+    a.sort();
+    return [a[Math.floor(0.1 * N)], a[Math.floor(0.9 * N)]];
+  }
+  qs.forEach(([x, y], i) => {
+    let local = sum(x) / N,
+      visita = sum(y) / N,
+      w = 0,
+      d = 0;
+    for (let n = 0; n < N; n++) {
+      w += x[n] > y[n];
+      d += x[n] === y[n];
+    }
+    tramos[
+      ["Q1", "Q2", "Q3", "Q4", "1ª mitad", "2ª mitad", "Regulación", "Final"][i]
+    ] = {
+      local,
+      visita,
+      total: local + visita,
+      spread_local: visita - local,
+      p_local: w / N,
+      p_visita: (N - w - d) / N,
+      empate: d / N,
+      rango_local: range(x.slice()),
+      rango_visita: range(y.slice()),
+      rango_total: range(x.map((a, n) => a + y[n])),
+    };
+  });
+  const equipos = teams.map((t, i) => ({
+    ...t,
+    jugadores: roster[i].map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      disponibilidad: p.prob,
+      puntos: p.s[0] / N,
+      rebotes: p.s[1] / N,
+      asistencias: p.s[2] / N,
+      triples: p.s[3] / N,
+      minutos: p.s[4] / N,
+      tiros: p.s[5] / N,
+    })),
+  }));
+  return {
+    juego,
+    semilla,
+    simulaciones: N,
+    ritmo: pace,
+    posesiones: possTotal / N,
+    prorroga: ots / N,
+    paliza: blows / N,
+    tramos,
+    equipos,
+    ...(keep ? { roster } : {}),
+  };
+}
+function evaluatePlayer(p, market, direction, line, odds, blowout) {
+  if (
+    !Object.hasOwn(metrics, market) ||
+    !["over", "under"].includes(direction) ||
+    !Number.isFinite(line) ||
+    line < 0 ||
+    (line * 2) % 1 !== 0 ||
+    (odds !== null && (!Number.isFinite(odds) || odds <= 1))
+  )
+    throw Error("Usa una línea entera o media y momio decimal mayor a 1.");
+  const idx = metrics[market],
+    N = p.samples.length / 6;
+  let wins = 0,
+    draws = 0,
+    count = 0,
+    minutes = 0,
+    shots = 0,
+    winMin = 0,
+    winShots = 0,
+    m2 = 0,
+    value = 0;
+  for (let n = 0; n < N; n++) {
+    const off = 6 * n,
+      m = p.samples[off + 4],
+      fga = p.samples[off + 5];
+    if (!m) continue;
+    let v = 0;
+    for (const k of idx) v += p.samples[off + k];
+    count++;
+    value += v;
+    minutes += m;
+    shots += fga;
+    m2 += m * m;
+    if (v === line) draws++;
+    else if (direction === "over" ? v > line : v < line) {
+      wins++;
+      winMin += m;
+      winShots += fga;
+    }
+  }
+  if (!count)
+    throw Error("Jugador fuera de la rotación. Elige otro candidato.");
+  const win = wins / count,
+    push = draws / count,
+    loss = (count - wins - draws) / count;
+  const minOdds = wins ? (count - draws) / wins : null,
+    ev = odds === null ? null : win * odds + push - 1;
+  const sd = Math.sqrt(Math.max(0, m2 / count - (minutes / count) ** 2));
+  const history = p.medias ? idx.reduce((s,j)=>s+p.medias[j],0) :
+    p.hist.reduce((s, row) => s + idx.reduce((v, j) => v + row[j], 0), 0) /
+    p.hist.length;
+  const flags = [];
+  if ((p.n??p.hist.length) < 5) flags.push("Menos de cinco apariciones");
+  if (p.prob < 1) flags.push("Participación incierta");
+  if (p.cap !== null) flags.push("Restricción de minutos");
+  if (minutes / count < 20 || sd > 5) flags.push("Minutos escasos o variables");
+  if (blowout >= 0.2) flags.push("Riesgo de paliza");
+  if (odds !== null) {
+    if (odds < 1.1) flags.push("Fuera del rango de momios");
+    if (minOdds === null || ev <= 0 || odds < minOdds * 1.05)
+      flags.push("Sin margen del 5 %");
+    if (push < 1 && Math.abs(win / (1 - push) - 1 / odds) > 0.18)
+      flags.push("Discrepancia sospechosa con la cuota");
+  }
+  return {
+    market,
+    direction,
+    line,
+    odds,
+    win,
+    loss,
+    push,
+    voidRate: 1 - count / N,
+    minOdds,
+    ev,
+    evAll: ev === null ? null : (ev * count) / N,
+    flags,
+    avg: value / count,
+    history,
+    minutes: minutes / count,
+    shots: shots / count,
+    sd,
+    winMin: wins ? winMin / wins : null,
+    winShots: wins ? winShots / wins : null,
+    count,
+    category:
+      odds === null
+        ? "Candidato"
+        : odds < 1.1
+          ? "Fuera de rango"
+          : odds <= 1.3
+            ? "Alta probabilidad"
+            : "Oportunidades",
+    pick: false,
+  };
+}
+function joint(sim, legs) {
+  if (legs.length < 2) throw Error("Añade dos o más líneas del mismo partido.");
+  const players = sim.roster.flat();
+  let wins = 0,
+    losses = 0,
+    refunds = 0,
+    partial = 0;
+  for (let n = 0; n < sim.simulaciones; n++) {
+    let valid = 0,
+      fail = false;
+    for (const leg of legs) {
+      const p = players.find((x) => x.id === leg.id),
+        off = 6 * n;
+      if (!p.samples[off + 4]) continue;
+      const score = metrics[leg.market].reduce(
+        (s, k) => s + p.samples[off + k],
+        0,
+      );
+      if (score === leg.line) continue;
+      valid++;
+      if (leg.direction === "over" ? score < leg.line : score > leg.line) {
+        fail = true;
+        break;
+      }
+    }
+    if (fail) losses++;
+    else if (valid === legs.length) wins++;
+    else if (!valid) refunds++;
+    else partial++;
+  }
+  return [wins, losses, partial, refunds].map((x) => x / sim.simulaciones);
+}
+
+const savedKey = "duela.capturas.v3";
+let records = [];
+try {
+  records = JSON.parse(localStorage.getItem(savedKey) || "[]");
+  if (!Array.isArray(records)) records = [];
+} catch {
+  records = [];
+}
+const scenarios = {},
+  cache = {},
+  legsByGame = {};
+const labels = {
+  PTS: "Puntos",
+  REB: "Rebotes",
+  AST: "Asistencias",
+  "3PM": "Triples",
+  PR: "Puntos + rebotes",
+  PA: "Puntos + asistencias",
+  RA: "Rebotes + asistencias",
+  PRA: "Puntos + rebotes + asistencias",
+};
+let token = 0;
+function opt(v, s) {
+  return '<option value="' + v + '">' + esc(s) + "</option>";
+}
+function current(i) {
+  return cache[i] || data.partidos[i];
+}
+function ui(i) {
+  const legs = (legsByGame[i] ??= []);
+  token++;
+  const base = data.partidos[i],
+    r = current(i),
+    cfg = base.config,
+    changes = scenarios[i] || {};
+  const players = r.equipos.flatMap((t) => t.jugadores);
+  const changed = Object.keys(changes).length > 0;
+  const html = `<section id="lab"><h2>Simulador de bajas</h2><p>Combina cambios en ambos equipos y vuelve a simular. Las bajas oficiales quedan excluidas.</p>
+ ${cfg.teams
+   .map(
+     (t, k) => `<details><summary>${esc(t.equipo)}</summary>
+ <small>Bajas del reporte · ${esc(t.bajas.join(", ") || "Ninguna")}</small>
+ ${t.jugadores
+   .map((p, j) => {
+     const id = k + "-" + j;
+     return `<div class="adjust"><label for="s${id}">${esc(p.nombre)}</label><select id="s${id}" aria-label="Disponibilidad de ${esc(p.nombre)}">${opt("", "Base " + pct(p.prob))}${opt("0", "Baja")}${opt("1", "Activo")}</select><input aria-label="Tope de minutos de ${esc(p.nombre)}" type="number" min="1" max="48" step="1" placeholder="Min máx." id="m${id}"></div>`;
+   })
+   .join("")}</details>`,
+   )
+   .join("")}
+ <div class="line"><button class="primary" id="apply">Simular 10,000</button><button id="reset">Restaurar</button></div><p id="changeMsg" role="status">${changed ? "Escenario hipotético activo. Se recalcularon los dos equipos." : "Escenario base del reporte."}</p></section>
+ <section id="props"><h2>Estadísticas de jugador</h2>
+ <label>Jugador<select id="person">${r.equipos
+   .map(
+     (t) =>
+       `<optgroup label="${esc(t.equipo)}">${t.jugadores
+         .filter((p) => p.disponibilidad > 0)
+         .map((p) => opt(p.id, p.nombre))
+         .join("")}</optgroup>`,
+   )
+   .join("")}</select></label>
+ <div id="playerdata"></div>
+ <div class="fields"><label>Mercado<select id="market">${Object.entries(labels)
+   .map(([a, b]) => opt(a, b))
+   .join(
+     "",
+   )}</select></label><label>Dirección<select id="dir"><option value="over">Más de</option><option value="under">Menos de</option></select></label>
+ <label>Línea<input id="line" type="number" inputmode="decimal" step="0.5" min="0" placeholder="Captura manual"></label><label>Momio decimal<input id="odds" type="number" step="any" min="1.01" inputmode="decimal" placeholder="Opcional"></label></div>
+ <button id="eval" class="primary">Evaluar candidato</button><div aria-live="polite" id="result"></div>
+ <p>Alta probabilidad · 1.10 a 1.30<br>Oportunidades · Mayor a 1.30</p><small>Son rangos de momio. No garantizan aciertos. Los combinados acumulan riesgo. Las recomendaciones están deshabilitadas.</small></section>
+ <section><h2>Combinado del partido</h2><div id="legs"></div><button id="clearLegs">Vaciar combinado</button><small>Se cuentan los aciertos conjuntos en las mismas corridas. Una selección anulada puede cambiar el pago. No se calcula el pago del combinado.</small></section>
+ <section><h2>Historial de práctica</h2><div id="records"></div><button id="export">Descargar historial</button><p id="storage"></p><small>Solo se guarda en este navegador si permite almacenamiento. Exporta antes de cambiar de archivo o dispositivo.</small></section>`;
+  $("main").insertAdjacentHTML("beforeend", html);
+  if (changed) {
+    const f = r.tramos.Final,
+      b = base.tramos.Final;
+    $("main").insertAdjacentHTML(
+      "afterbegin",
+      `<aside><em>Escenario hipotético</em> · Cambio frente al cálculo base, local ${signed(f.local - b.local)} y visita ${signed(f.visita - b.visita)} puntos.</aside>`,
+    );
+  }
+  for (const p of players) {
+    $("s" + p.id).value = changes[p.id]?.prob ?? "";
+    $("m" + p.id).value = changes[p.id]?.cap ?? "";
+  }
+  function readChanges() {
+    const next = {};
+    for (const p of players) {
+      const status = $("s" + p.id).value,
+        field = $("m" + p.id);
+      if (!field.validity.valid)
+        throw Error("Usa un tope entero entre 1 y 48 minutos.");
+      if (status !== "" || field.value !== "") {
+        const c = (next[p.id] = {});
+        if (status !== "") c.prob = Number(status);
+        if (field.value !== "" && status !== "0") c.cap = Number(field.value);
+      }
+    }
+    return next;
+  }
+  function simulateAgain(reset) {
+    const before = $("lab").getBoundingClientRect().top;
+    try {
+      const c = reset ? {} : readChanges();
+      $("changeMsg").textContent = "Calculando…";
+      const request = ++token;
+      setTimeout(() => {
+        if (token !== request) return;
+        try {
+          const sim = runModel(cfg, c);
+          cache[i] = sim;
+          legs.length = 0;
+          scenarios[i] = c;
+          show(i);
+          window.scrollBy(0, $("lab").getBoundingClientRect().top - before);
+        } catch (e) {
+          $("changeMsg").textContent = e.message;
+        }
+      }, 40);
+    } catch (e) {
+      $("changeMsg").textContent = e.message;
+    }
+  }
+  $("apply").onclick = () => simulateAgain(false);
+  $("reset").onclick = () => simulateAgain(true);
+  for (const el of $("lab").querySelectorAll("input,select"))
+    el.oninput = () => {
+      token++;
+      $("result").replaceChildren();
+      $("changeMsg").textContent = "Hay cambios sin aplicar. Vuelve a simular.";
+      $("eval").disabled = true;
+    };
+  function refresh() {
+    $("result").replaceChildren();
+    const p = players.find((x) => x.id === $("person").value);
+    if (!p) return;
+    const b = base.equipos
+      .flatMap((t) => t.jugadores)
+      .find((x) => x.id === p.id);
+    $("playerdata").innerHTML =
+      '<div class="stats compact">' +
+      [
+        ["Min", p.minutos],
+        ["Pts", p.puntos],
+        ["Reb", p.rebotes],
+        ["Ast", p.asistencias],
+        ["3PM", p.triples],
+      ]
+        .map(
+          ([a, v]) =>
+            "<div><small>" + a + "</small><b>" + fmt(v) + "</b></div>",
+        )
+        .join("") +
+      "</div><small>Medias con ausencias incluidas. Cambio en puntos frente al escenario base · " +
+      signed(p.puntos - b.puntos) +
+      "</small>";
+  }
+  refresh();
+  for (const id of ["person", "market", "dir", "line", "odds"])
+    $(id).oninput = () => {
+      token++;
+      if (["person", "market", "dir"].includes(id)) {
+        $("line").value = "";
+        $("odds").value = "";
+      }
+      refresh();
+    };
+  function drawLegs() {
+    const area = $("legs");
+    area.innerHTML = legs.length
+      ? legs
+          .map(
+            (l) =>
+              "<p>" +
+              esc(l.nombre) +
+              " · " +
+              esc(l.market) +
+              (l.direction === "over" ? " &gt; " : " &lt; ") +
+              l.line +
+              "</p>",
+          )
+          .join("")
+      : "<p>Evalúa una línea para añadirla.</p>";
+    if (legs.length > 1) {
+      const [full, fail, partial, voided] = joint(cache[i], legs);
+      area.innerHTML +=
+        "<strong>Acierto completo · " +
+        pct(full) +
+        "</strong><p>Fallo " +
+        pct(fail) +
+        " · Aciertos con anulaciones " +
+        pct(partial) +
+        " · Todo anulado " +
+        pct(voided) +
+        "</p>";
+    }
+  }
+  $("clearLegs").onclick = () => {
+    legs.length = 0;
+    drawLegs();
+  };
+  drawLegs();
+  $("eval").onclick = () => {
+    const req = ++token;
+    $("result").textContent = "Evaluando escenarios…";
+    setTimeout(() => {
+      if (req !== token) return;
+      try {
+        if (
+          !$("line").value ||
+          !$("line").validity.valid ||
+          !$("odds").validity.valid
+        )
+          throw Error("Introduce la línea manual y revisa el momio.");
+        if (!cache[i]) cache[i] = runModel(cfg);
+        const sim = cache[i],
+          p = sim.roster.flat().find((x) => x.id === $("person").value);
+        const x = evaluatePlayer(
+          p,
+          $("market").value,
+          $("dir").value,
+          +$("line").value,
+          $("odds").value ? +$("odds").value : null,
+          sim.paliza,
+        );
+        const stamp = new Date().toISOString(),
+          expires = Math.min(
+            Date.parse(data.reporte) + 5400000,
+            Date.parse(r.juego.hora),
+            data.respaldo?0:Date.parse(data.hora) + 3600000,
+          );
+        const record = {
+          ...x,
+          player: p.nombre,
+          game: r.juego.id,
+          changes,
+          time: stamp,
+          source: data.hora,
+          report: data.reporte,
+          expires,
+        };
+        const reasons = x.flags.concat(changed ? ["Escenario hipotético"] : []);
+        const diff = x.avg - x.history;
+        const usual = p.medias[4];
+        const volume =
+          ((x.minutes - usual) * x.history) / Math.max(0.001, usual);
+        const explanation =
+          "Frente a su media, el cambio de minutos explica aproximadamente " +
+          signed(volume) +
+          " y la producción por minuto " +
+          signed(diff - volume) +
+          " en este mercado.";
+        $("result").innerHTML =
+          `<h3>${x.odds === null ? "Candidato" : x.odds < 1.1 ? "Fuera de rango" : x.odds <= 1.3 ? "Momio de 1.10 a 1.30" : "Momio mayor a 1.30"} · Sin pick</h3><small>Cálculo ${clock(stamp)} CDMX · ${Date.now() >= expires ? "Corte vencido" : "Vence a las " + clock(expires) + " o si cambia el reporte"}</small>
+ <div class="stats"><div><small>Acierto</small><b>${pct(x.win)}</b></div><div><small>Empate</small><b>${pct(x.push)}</b></div><div><small>Fallo</small><b>${pct(x.loss)}</b></div></div>
+ <p>Si juega, la media es ${fmt(x.avg)} frente a ${fmt(x.history)} en sus ${p.n} apariciones recientes (${signed(diff)}). Proyección de ${fmt(x.minutes)} min y ${fmt(x.shots)} tiros de campo. ${explanation}</p>
+ <p>${x.winMin === null ? "Sin aciertos simulados." : "En las corridas con acierto promedió " + fmt(x.winMin) + " min y " + fmt(x.winShots) + " tiros. Son promedios, no requisitos."}</p>
+ <p>Momio de equilibrio · ${x.minOdds === null ? "Sin estimación" : x.minOdds.toFixed(3)}<br>Con margen del 5 % · ${x.minOdds === null ? "—" : (Math.ceil(x.minOdds * 105) / 100).toFixed(2)}<br>Valor esperado si juega · ${x.ev === null ? "Falta el momio" : pct(x.ev)}</p>
+ <small>${x.count.toLocaleString("es-MX")} corridas con participación. Ausencia ${pct(x.voidRate)}. Se supone devolución por ausencia o empate. Con ese supuesto, el valor por unidad antes de conocer la participación es ${x.evAll === null ? "indeterminado" : pct(x.evAll)}.</small>
+ <p><em>${esc(reasons.join(" · "))}</em></p><small>Modelo sin calibrar. No hay recomendaciones habilitadas.</small><button id="save">Guardar evaluación</button> <button id="addLeg">Añadir al combinado</button><small id="added"></small>`;
+        $("addLeg").onclick = () => {
+          if (legs.some((l) => l.id === p.id && l.market === x.market)) {
+            $("added").textContent = "Ese mercado ya figura para el jugador.";
+            return;
+          }
+          legs.push({
+            id: p.id,
+            nombre: p.nombre,
+            market: x.market,
+            line: x.line,
+            direction: x.direction,
+          });
+          drawLegs();
+          $("added").textContent = "Añadido al combinado.";
+        };
+        const expire = () => {
+          if (token === req && $("save")) {
+            $("save").disabled = true;
+            $("save").textContent = "Corte vencido";
+            $("addLeg").disabled = true;
+          }
+        };
+        if (Date.now() >= expires) expire();
+        else setTimeout(expire, Math.max(0, expires - Date.now()));
+        $("save").onclick = () => {
+          if (Date.now() >= expires) {
+            expire();
+            return;
+          }
+          record.id = stamp + "-" + records.length;
+          records.push(record);
+          persist();
+          $("save").disabled = true;
+          drawHistory();
+        };
+      } catch (e) {
+        $("result").textContent = e.message;
+      }
+    }, 35);
+  };
+  function persist() {
+    try {
+      localStorage.setItem(savedKey, JSON.stringify(records));
+      $("storage").textContent = "Guardado localmente.";
+    } catch {
+      $("storage").textContent =
+        "Solo en memoria. Descarga el historial antes de cerrar.";
+    }
+  }
+  function drawHistory() {
+    $("records").innerHTML = records.length
+      ? records
+          .slice()
+          .reverse()
+          .map((z, j) =>
+            z.close !== undefined
+              ? `<small>Cierre de ${esc(z.player)} · ${esc(z.close)}</small>`
+              : `<details><summary>${esc(z.player)} · ${esc(z.market)} ${z.direction === "over" ? ">" : "&lt;"} ${esc(z.line)}</summary><p>${esc(z.time.slice(0, 10))} · ${clock(z.time)} · ${z.source !== data.hora || Date.now() >= z.expires ? "Vencido" : "Sin pick"} · Momio ${esc(z.odds ?? "pendiente")}</p><label>Momio de cierre<input id="end${j}" type="number" min="1.01" step="any"></label><button data-index="${j}">Añadir cierre</button></details>`,
+          )
+          .join("")
+      : "<p>Sin evaluaciones guardadas.</p>";
+    for (const btn of $("records").querySelectorAll("button"))
+      btn.onclick = () => {
+        const j = +btn.dataset.index,
+          z = records[records.length - 1 - j],
+          field = $("end" + j);
+        if (field.value && field.validity.valid) {
+          records.push({
+            close: +field.value,
+            player: z.player,
+            parent: z.id,
+            time: new Date().toISOString(),
+          });
+          persist();
+          drawHistory();
+        }
+      };
+  }
+  drawHistory();
+  $("export").onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([JSON.stringify(records, null, 2)], {
+        type: "application/json",
+      }),
+    );
+    link.download = "Duela_historial.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  };
+}
+function signed(v) {
+  return (v > 0 ? "+" : "") + fmt(v);
+}
+
+let activeTab=0;
+function cutoff(g){
+ return data.respaldo?0:Math.min(Date.parse(data.reporte)+5400000,Date.parse(data.hora)+3600000,Date.parse(g.hora));
+}
+function freshness(){
+ const r=data.partidos[activeTab],target=$('fresh');
+ if(!r){target.textContent='Sin proyecciones previas disponibles';return}
+ const end=cutoff(r.juego),stale=!Number.isFinite(end)||Date.now()>=end;
+ target.classList.toggle('old',stale);
+ target.textContent=stale?'Corte vencido · Solo consulta y práctica':'Corte del día · Vence a las '+clock(end)+' CDMX o al cambiar el reporte';
+}
+function decorate(i,r){
+ activeTab=i;freshness();
+ const src=data.partidos[i],change=src.cambio;
+ const chart=[1,2,3,4].map(n=>r.tramos['Q'+n]);
+ const top=Math.max(...chart.flatMap(q=>[q.local,q.visita]))*1.12;
+ const bar=(v,c)=>'<div class="column" style="height:'+100*v/top+'%;background:var(--'+c+')"><span>'+fmt(v)+'</span></div>';
+ const section=$('main').querySelectorAll('section')[1];
+ section.querySelector('h2').insertAdjacentHTML('afterend','<small><strong>Local</strong> &nbsp; / &nbsp; <em>Visita</em> · Puntos medios por cuarto</small><div class="quarters">'+chart.map((q,j)=>'<div class="pair">'+bar(q.local,'a')+bar(q.visita,'b')+'<small>Q'+(j+1)+'</small></div>').join('')+'</div>');
+ const compare=change?'<p>Total '+signed(change.total)+' pts · Victoria local '+signed(change.local)+' puntos porcentuales</p><small>'+esc(change.personas.join(' · ')||'Sin cambios en la disponibilidad estimada.')+'</small>':'<small>Primer cálculo disponible para este juego.</small>';
+ $('main').querySelector('section').insertAdjacentHTML('beforeend','<details class="delta"><summary>Cambios del cálculo base'+(change?' desde las '+clock(data.anterior):'')+'</summary>'+compare+'</details>');
+}
+try{document.body.classList.toggle('light',localStorage.getItem('duela.tema')==='claro')}catch{}
+$('theme').onclick=()=>{document.body.classList.toggle('light');try{localStorage.setItem('duela.tema',document.body.classList.contains('light')?'claro':'oscuro')}catch{}};
+setInterval(freshness,15000);
+document.addEventListener('visibilitychange',freshness);
+freshness();
+
+if(data.partidos.length)show(0);else $('main').textContent='Sin partidos disponibles para proyectar.';
+</script></html>
